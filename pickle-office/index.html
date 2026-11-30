@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>멍멍 비서실</title>
+<meta name="description" content="오늘 챙길 것과 다가오는 일정을 한 화면에 모아 둔 나만의 비서실">
+<meta name="theme-color" content="#dcefff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="멍멍 비서실">
+<meta name="format-detection" content="telephone=no">
+<style>
+  :root{
+    --ink:#2f4257;
+    --ink2:#6d8299;
+    --ink3:#93a6b8;
+    --line:#e9f0f8;
+    --accent:#41a9e0;
+    --accent-soft:#e3f3fd;
+    --mint:#5ccfae;
+    --coral:#ff8f7d;
+    --lemon:#ffd97a;
+    --shadow:0 14px 30px -20px rgba(47,80,116,.55);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(130% 55% at 50% -5%, #d9efff 0%, #eef1ff 38%, #fdf8f1 72%, #fdfaf5 100%) fixed;
+    min-height:100dvh;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  .app{
+    max-width:520px;
+    margin:0 auto;
+    padding:14px 14px calc(30px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(180deg,#ffffff 0%,#f5fbff 62%,#eef8ff 100%);
+    border:1px solid #ffffff;
+    border-radius:26px;
+    box-shadow:var(--shadow);
+    padding:14px 14px 13px;
+  }
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;letter-spacing:-.3px}
+  .brand .dot{
+    width:11px;height:11px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 4px rgba(65,169,224,.16);
+  }
+  .updated{
+    font-size:10.5px;font-weight:700;color:var(--ink3);
+    background:#f1f7fd;border:1px solid #eaf3fb;
+    padding:3px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .scene{margin:2px -4px 0}
+  .scene svg{display:block;width:100%;height:auto}
+  .hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:-2px}
+  .date{font-size:17px;font-weight:800;letter-spacing:-.4px;line-height:1.25}
+  .date span{display:block;font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:0;margin-top:2px}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;
+    background:#ffffff;border:1px solid #e8f2fb;
+    border-radius:999px;padding:6px 11px;
+    font-size:11.5px;font-weight:800;color:var(--ink2);
+    box-shadow:0 6px 14px -12px rgba(47,80,116,.7);
+    white-space:nowrap;
+  }
+  .chip b{color:var(--accent)}
+
+  /* ---------- progress ---------- */
+  .prog{
+    margin-top:12px;
+    width:100%;
+    text-align:left;
+    font-family:inherit;
+    background:#ffffff;
+    border:1px solid #ffffff;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    padding:13px 15px 12px;
+    cursor:pointer;
+    display:block;
+  }
+  .prog-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .prog-label{font-size:12.5px;font-weight:800;color:var(--ink)}
+  .prog-label b{color:var(--coral)}
+  .prog-pct{font-size:11px;font-weight:800;color:var(--ink3);font-variant-numeric:tabular-nums}
+  .bar{height:8px;border-radius:99px;background:#eef4fa;margin-top:9px;overflow:hidden}
+  .bar > i{
+    display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,#8fd8ff,#5ccfae);
+    transition:width .35s cubic-bezier(.3,.9,.3,1);
+  }
+  .prog-hint{font-size:10.5px;font-weight:700;color:var(--ink3);margin-top:7px}
+
+  /* ---------- tabs ---------- */
+  .tabs{
+    position:sticky;top:0;z-index:8;
+    display:flex;gap:7px;overflow-x:auto;
+    margin:12px -14px 0;padding:9px 14px 8px;
+    background:linear-gradient(180deg,rgba(247,250,255,.96) 55%,rgba(247,250,255,0));
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;
+    font-family:inherit;
+    font-size:12.5px;font-weight:800;letter-spacing:-.2px;
+    color:var(--ink2);
+    background:#ffffff;border:1px solid var(--line);
+    border-radius:999px;padding:8px 13px;
+    cursor:pointer;transition:all .18s ease;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .tab i{font-style:normal;font-size:10.5px;font-weight:800;color:var(--ink3)}
+  .tab.on{
+    background:var(--accent);border-color:transparent;color:#fff;
+    box-shadow:0 10px 18px -12px rgba(65,169,224,.95);
+  }
+  .tab.on i{color:rgba(255,255,255,.85)}
+
+  /* ---------- sections + items ---------- */
+  .sec-head{
+    display:flex;align-items:center;gap:7px;
+    margin:18px 5px 9px;
+    font-size:13px;font-weight:800;letter-spacing:-.2px;color:var(--ink);
+  }
+  .sec-head .cnt{
+    font-size:10.5px;font-weight:800;color:var(--ink3);
+    background:#ffffff;border:1px solid var(--line);
+    padding:2px 7px;border-radius:999px;
+  }
+  .sec-head .line{flex:1;height:1px;background:linear-gradient(90deg,#e6eef7,rgba(230,238,247,0))}
+
+  .item{
+    display:grid;
+    grid-template-columns:24px 1fr 14px;
+    gap:10px;
+    align-items:start;
+    background:#ffffff;
+    border:1px solid #f0f6fc;
+    border-radius:18px;
+    padding:12px 12px 12px 11px;
+    margin-bottom:9px;
+    box-shadow:0 10px 22px -22px rgba(47,80,116,.8);
+    transition:background .2s ease,border-color .2s ease,transform .12s ease;
+    cursor:pointer;
+  }
+  .item:active{transform:scale(.995)}
+  .item.done{background:#fbfdff;border-color:#f4f9fd}
+  .item.open{border-color:#dcecfa}
+  .check{
+    width:24px;height:24px;margin-top:1px;
+    border-radius:9px;border:2px solid #d3e4f2;background:#fff;
+    color:transparent;font-size:12px;font-weight:900;line-height:1;
+    display:grid;place-items:center;cursor:pointer;
+    transition:all .18s ease;padding:0;
+  }
+  .check[aria-checked="true"]{
+    background:var(--mint);border-color:var(--mint);color:#fff;
+    box-shadow:0 6px 12px -8px rgba(92,207,174,.95);
+  }
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .badge{
+    flex:0 0 auto;
+    font-size:10px;font-weight:800;letter-spacing:.1px;
+    padding:2.5px 7px;border-radius:999px;
+    background:#f1f6fb;color:var(--ink3);
+  }
+  .badge.today{background:#ffe9e3;color:#e0644a}
+  .badge.soon{background:#e6f4ff;color:#2b83b3}
+  .badge.keep{background:#ebf8f3;color:#3d9d80}
+  .badge.past{background:#f1f3f6;color:#98a5b3}
+  .title{
+    margin:0;
+    font-size:14.5px;font-weight:800;letter-spacing:-.35px;line-height:1.4;
+    color:var(--ink);
+    transition:color .2s ease;
+  }
+  .item.done .title{color:#a7b6c6;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#c9d6e3}
+  .meta{margin:3px 0 0;font-size:11.5px;font-weight:600;color:var(--ink3);line-height:1.45}
+  .detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s cubic-bezier(.3,.9,.3,1)}
+  .di{overflow:hidden}
+  .di p{
+    margin:10px 0 0;padding-top:9px;
+    border-top:1px dashed #e4eef8;
+    font-size:12.5px;line-height:1.65;color:#5b7186;font-weight:600;
+  }
+  .item.open .detail{grid-template-rows:1fr}
+  .chev{
+    color:#c9d8e6;font-size:16px;font-weight:800;line-height:1.3;text-align:right;
+    transition:transform .22s ease,color .2s ease;
+    margin-top:2px;
+  }
+  .item.open .chev{transform:rotate(90deg);color:var(--accent)}
+
+  .empty{
+    text-align:center;padding:26px 10px;
+    font-size:12.5px;font-weight:700;color:var(--ink3);
+  }
+
+  footer{margin-top:22px;text-align:center}
+  .foot-mark{font-size:11px;font-weight:800;color:#a9b9c9;letter-spacing:.2px}
+  .foot-time{font-size:10.5px;font-weight:700;color:#bcc9d6;margin-top:4px}
+  .reset{
+    margin-top:12px;font-family:inherit;
+    font-size:10.5px;font-weight:800;color:#b3c1cf;
+    background:transparent;border:1px solid #e6eef7;border-radius:999px;
+    padding:6px 12px;cursor:pointer;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand"><span class="dot"></span>멍멍 비서실</div>
+      <div class="updated" id="updated">업데이트 11.30 13:46</div>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 390 236" role="img" aria-label="하늘색 ㅁ 모양 캐릭터 멍멍이가 책상에 앉아 노트북을 보고, 옆에 커피와 일정 보드가 있는 비서실 그림">
+        <defs>
+          <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a8ddff"/>
+            <stop offset="1" stop-color="#7fcbf6"/>
+          </linearGradient>
+          <linearGradient id="deskG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f9ecd4"/>
+            <stop offset="1" stop-color="#f2e0c2"/>
+          </linearGradient>
+          <linearGradient id="lidG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#bcd4e8"/>
+            <stop offset="1" stop-color="#a3c0da"/>
+          </linearGradient>
+        </defs>
+
+        <!-- wall glow / floor -->
+        <ellipse cx="196" cy="118" rx="176" ry="98" fill="#ffffff" opacity=".42"/>
+        <ellipse cx="196" cy="214" rx="150" ry="9" fill="#3f7ba8" opacity=".08"/>
+
+        <!-- picture frame -->
+        <g>
+          <rect x="24" y="36" width="48" height="42" rx="9" fill="#ffffff" stroke="#d8ebfa" stroke-width="2"/>
+          <path d="M48 47c3.4-4.9 10.4-2.8 10.4 2.7 0 4.6-6.2 7.7-10.4 10.4-4.2-2.7-10.4-5.8-10.4-10.4 0-5.5 7-7.6 10.4-2.7Z" fill="#ffc3cf"/>
+        </g>
+
+        <!-- schedule board -->
+        <g>
+          <rect x="232" y="22" width="126" height="80" rx="11" fill="#ffffff" stroke="#dcecfa" stroke-width="2"/>
+          <rect x="240" y="34" width="31" height="27" rx="5" fill="#ffe28c"/>
+          <rect x="276" y="34" width="31" height="27" rx="5" fill="#ffcbd8"/>
+          <rect x="312" y="34" width="31" height="27" rx="5" fill="#bcecdc"/>
+          <rect x="240" y="69" width="55" height="6.5" rx="3.2" fill="#e1edf8"/>
+          <rect x="240" y="82" width="82" height="6.5" rx="3.2" fill="#e1edf8"/>
+          <rect x="300" y="69" width="43" height="6.5" rx="3.2" fill="#e1edf8"/>
+          <circle cx="295" cy="27" r="3" fill="#cfe3f5"/>
+        </g>
+
+        <!-- sparkles -->
+        <g fill="#ffffff">
+          <path d="M205 44l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z" opacity=".85"/>
+          <path d="M86 96l1.7 4.2 4.2 1.7-4.2 1.7-1.7 4.2-1.7-4.2-4.2-1.7 4.2-1.7z" opacity=".7"/>
+        </g>
+
+        <!-- character -->
+        <g>
+          <path d="M143 42v-7" stroke="#7fcbf6" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="143" cy="31" r="5.2" fill="#9fe8cd"/>
+          <rect x="95" y="40" width="96" height="114" rx="31" fill="url(#bodyG)"/>
+          <rect x="95" y="120" width="96" height="34" rx="24" fill="#ffffff" opacity=".14"/>
+          <ellipse cx="125" cy="88" rx="5.4" ry="6.6" fill="#3c5771"/>
+          <ellipse cx="161" cy="88" rx="5.4" ry="6.6" fill="#3c5771"/>
+          <ellipse cx="126.8" cy="85.6" rx="1.7" ry="2" fill="#ffffff"/>
+          <ellipse cx="162.8" cy="85.6" rx="1.7" ry="2" fill="#ffffff"/>
+          <path d="M137 99c3.4 4.4 9.4 4.4 12.6 0" stroke="#3c5771" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="112" cy="100" rx="7" ry="4.4" fill="#ffaec2" opacity=".8"/>
+          <ellipse cx="174" cy="100" rx="7" ry="4.4" fill="#ffaec2" opacity=".8"/>
+        </g>
+
+        <!-- desk -->
+        <g>
+          <rect x="32" y="150" width="326" height="13" rx="6.5" fill="url(#deskG)"/>
+          <rect x="32" y="160" width="326" height="8" rx="4" fill="#ead4b1"/>
+          <rect x="58" y="167" width="10" height="43" rx="5" fill="#ead4b1"/>
+          <rect x="322" y="167" width="10" height="43" rx="5" fill="#ead4b1"/>
+        </g>
+
+        <!-- books -->
+        <g>
+          <rect x="46" y="142" width="40" height="8" rx="3.5" fill="#ffd7e2"/>
+          <rect x="50" y="134" width="34" height="8" rx="3.5" fill="#cfe9ff"/>
+          <rect x="52" y="126" width="28" height="8" rx="3.5" fill="#ffe9a8"/>
+        </g>
+
+        <!-- laptop lid (front of character) -->
+        <g>
+          <rect x="110" y="116" width="66" height="34" rx="7" fill="url(#lidG)"/>
+          <rect x="116" y="121" width="54" height="24" rx="4" fill="#e8f4ff" opacity=".55"/>
+          <circle cx="152" cy="133" r="5" fill="#ffd97a"/>
+        </g>
+
+        <!-- mug -->
+        <g>
+          <path d="M198 124h23a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4h-23z" fill="#ffffff" stroke="#e2eef9" stroke-width="1.6"/>
+          <path d="M225 130c6 0 8 4 8 8s-2 8-8 8" fill="none" stroke="#e2eef9" stroke-width="2.6"/>
+          <rect x="198" y="124" width="23" height="5" rx="2.5" fill="#e0a878"/>
+          <path d="M204 117c3-3-3-6 0-9" stroke="#cfe4f6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M214 117c3-3-3-6 0-9" stroke="#cfe4f6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- plant on desk -->
+        <g>
+          <path d="M276 150c-2-8 1-14 6-17 1 6-1 12-6 17z" fill="#9fdcbf"/>
+          <path d="M282 150c1-9 6-13 12-13-2 7-6 11-12 13z" fill="#7ccfa8"/>
+          <path d="M280 150c-6-4-10-9-9-15 6 2 9 8 9 15z" fill="#b6ecd4"/>
+          <path d="M272 150h20l-3 0h-14z" fill="#ffffff"/>
+          <path d="M271 150h21l-2.6 13a3 3 0 0 1-3 2.6h-9.8a3 3 0 0 1-3-2.6z" fill="#ffd3c9"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-foot">
+      <div class="date">11월 30일 월요일<span>2026년 · 오늘 하루도 가볍게</span></div>
+      <div class="chip">오늘 챙길 것 <b id="chipToday">4</b></div>
+    </div>
+  </header>
+
+  <button class="prog" id="prog" type="button" aria-label="오늘 마감 항목만 보기">
+    <div class="prog-top">
+      <div class="prog-label" id="progLabel">오늘 챙길 것 <b>0</b> / 4</div>
+      <div class="prog-pct" id="progPct">0%</div>
+    </div>
+    <div class="bar"><i id="progBar"></i></div>
+    <div class="prog-hint" id="progHint">눌러서 오늘 마감만 모아 보기</div>
+  </button>
+
+  <nav class="tabs" id="tabs" aria-label="카테고리"></nav>
+
+  <main id="board"></main>
+
+  <footer>
+    <div class="foot-mark">멍멍 비서실 · made by 멍멍 🐾</div>
+    <div class="foot-time" id="footTime">마지막 업데이트 2026.11.30 13:46 KST</div>
+    <button class="reset" id="reset" type="button">체크 초기화</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var BUILD = "2026.11.30 13:46";
+  var STORE_KEY = "pickle-office:checks:v1";
+
+  var SECTIONS = [
+    { key:"family", name:"아이들·가족", icon:"🏠" },
+    { key:"diy",    name:"쇼핑·DIY",    icon:"🧴" },
+    { key:"fan",    name:"팬 활동",     icon:"💙" },
+    { key:"life",   name:"프로젝트·생활", icon:"🛠️" }
+  ];
+
+  var ITEMS = [
+    { id:"survey", cat:"family", title:"학교 마감 설문 2건 제출",
+      meta:"교육과정 편성 기초 조사 · 청소년 교통비 지원", due:"2026-11-30",
+      detail:"둘 다 오늘(11/30) 마감이에요. 문항은 어제 브리핑에 정리해 뒀어요 — 답 번호만 알려 주시면 제가 대신 넣어 둘게요." },
+
+    { id:"usb", cat:"family", title:"유치원 행사 참가비 입금",
+      meta:"오늘부터 12/3까지 · 발표회는 12/12(토) 17:00", due:"2026-12-03",
+      detail:"입금 기간이 오늘 시작돼요. 발표회는 12/12(토) 17:00~18:30, 우리 반은 3부라 16:15까지 도착하면 돼요. 복장은 흰 폴라티·청바지·흰 타이즈예요." },
+
+    { id:"lecture", cat:"family", title:"겨울 특강 추첨 발표",
+      meta:"응모 마감 11/30 18:00 · 발표 12/2 17:00", due:"2026-12-02",
+      detail:"무료 특강이라 전자추첨이에요. 응모를 아직 안 하셨다면 오늘 18시가 마지막이에요. 결과가 나오면 12/5·12/7 수업 일정이 따라 붙어요." },
+
+    { id:"musical", cat:"family", title:"가족 뮤지컬 관람",
+      meta:"12/6(일) 11:00 · 3매 예매 완료", due:"2026-12-06",
+      detail:"일요일 11시 공연이에요. 무료취소 기한은 지났으니 당일 주차장과 티켓 수령 시간만 챙기면 돼요." },
+
+    { id:"parentedu", cat:"family", title:"학부모 예방교육 신청",
+      meta:"12/8 10:00~13:00 · 신청 마감 12/3", due:"2026-12-03",
+      detail:"학교 학부모 대상 디지털 성폭력 예방교육이에요. 신청은 12/3까지라 이번 주 안에 결정하면 돼요." },
+
+    { id:"materials", cat:"diy", title:"DIY 재료 오후 3시 출고 확인",
+      meta:"나눔용 핸드크림·샴푸바 재료", due:"2026-11-30",
+      detail:"아직 '상품준비중'이에요. 오후 3시에 다시 확인하고, 그때도 안 움직이면 제가 판매처에 문의 넣어 둘게요." },
+
+    { id:"desk", cat:"diy", title:"작업용 접이식 책상 선택",
+      meta:"1200×600 · 후보 비교 중", due:null,
+      detail:"접이식 1200×600 후보를 보고 있어요. 높이 조절 여부와 하중만 정하면 바로 고를 수 있어요." },
+
+    { id:"goods", cat:"diy", title:"팬 굿즈 4종 인쇄 주문",
+      meta:"인쇄용 .ai 준비 완료", due:null,
+      detail:"밴드·집게·스크런치까지 4종 인쇄 파일이 준비돼 있어요. 인쇄소 단가만 확인되면 주문 단계로 넘어가요." },
+
+    { id:"vote", cat:"fan", title:"최애 본선 투표 출석",
+      meta:"매일 점심 · 마감 12/15", due:"2026-12-15",
+      detail:"마감까지 보름! 점심시간에 두 앱 출석체크 + 무료 광고 시청 한 바퀴가 요즘 루틴이에요. 오늘도 가볍게 돌고 오세요." },
+
+    { id:"monitor", cat:"fan", title:"커뮤니티 모니터링 정상",
+      meta:"2시간 주기 자동 점검", due:null,
+      detail:"지금까지 특이사항 없이 정상 점검 중이에요. 새 글·언급이 잡히면 바로 알려 드릴게요." },
+
+    { id:"season", cat:"fan", title:"시즌 그리팅 배송 대기",
+      meta:"예약 구매분 · 운송장 대기", due:null,
+      detail:"예약 구매분이 아직 출고 전이에요. 운송장이 잡히면 배송 추적으로 계속 챙겨 드릴게요." },
+
+    { id:"fanmeet", cat:"fan", title:"팬미팅 선예매 체크",
+      meta:"12/7 · 오픈 시간 확인 필요", due:"2026-12-07",
+      detail:"선예매 오픈 시각을 아직 못 봤어요. 확인되는 대로 오픈 10분 전 알림을 걸어 둘게요." },
+
+    { id:"card", cat:"life", title:"카드 생활요금 자동납부 마감",
+      meta:"통신 · 구독 · OTT 정리", due:"2026-11-30",
+      detail:"이번 달 자동납부 정리 마감일이에요. 해지한 구독이 다음 달에 또 빠져나가지 않는지, 요금제 변경 건이 반영됐는지 같이 보면 좋아요." },
+
+    { id:"leave", cat:"life", title:"새로운 시작 · 휴직 첫날",
+      meta:"12/1(화)", due:"2026-12-01",
+      detail:"육아휴직 첫날이에요. 급여 신청 서류와 4대보험 확인서를 미리 챙겨 두면 편해요 — 체크리스트가 필요하면 만들어 드릴게요." },
+
+    { id:"tools", cat:"life", title:"제조·설계 시뮬레이션 툴 4종",
+      meta:"기획 · 사출/절삭/절곡 + 금형", due:null,
+      detail:"사출·절삭·절곡 검증에 2단 금형 자동 설계까지 4종이에요. 기획서는 MD로 정리해 노션에 올려 뒀어요." },
+
+    { id:"rental", cat:"life", title:"동네 84㎡ 전월세 탐색",
+      meta:"지금 사는 동네 기준", due:null,
+      detail:"84㎡ 후보를 계속 보고 있어요. 조건에 맞는 새 매물이 올라오면 가격·층·입주일만 정리해서 보내 드릴게요." },
+
+    { id:"subs", cat:"life", title:"월간 구독 정리",
+      meta:"AI 2 · 디자인 1 · OTT 2", due:null,
+      detail:"안 쓰는 정기결제를 정리하는 중이에요. 남길 것과 끊을 것만 알려 주시면 해지까지 진행할게요." }
+  ];
+
+  /* ---------- state ---------- */
+  var checks = {};
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (raw) checks = JSON.parse(raw) || {};
+  } catch (e) { checks = {}; }
+
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(checks)); } catch (e) {}
+  }
+
+  /* ---------- dates ---------- */
+  function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function parseYMD(s){
+    var p = s.split("-");
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  var NOW = new Date();
+  var TODAY = startOfDay(NOW);
+
+  function dayDiff(due){
+    return Math.round((parseYMD(due) - TODAY) / 86400000);
+  }
+  function badge(item){
+    if (!item.due) return { text:"진행 중", cls:"keep" };
+    var d = dayDiff(item.due);
+    if (d < 0)  return { text:(-d) + "일 지남", cls:"past" };
+    if (d === 0) return { text:"오늘", cls:"today" };
+    if (d === 1) return { text:"내일", cls:"today" };
+    return { text:"D-" + d, cls:"soon" };
+  }
+  function isDue(item){
+    return !!item.due && dayDiff(item.due) <= 0;
+  }
+
+  /* ---------- render ---------- */
+  var tabsEl  = document.getElementById("tabs");
+  var boardEl = document.getElementById("board");
+  var current = "all";
+
+  function buildTabs(){
+    var list = [{ key:"all", label:"전체" }, { key:"today", label:"오늘 마감" }]
+      .concat(SECTIONS.map(function(s){ return { key:s.key, label:s.name }; }));
+
+    tabsEl.innerHTML = list.map(function(t){
+      var n = (t.key === "all") ? ITEMS.length
+            : (t.key === "today") ? ITEMS.filter(isDue).length
+            : ITEMS.filter(function(i){ return i.cat === t.key; }).length;
+      return '<button class="tab' + (t.key === current ? ' on' : '') + '" type="button" data-tab="' + t.key + '">'
+           + t.label + ' <i>' + n + '</i></button>';
+    }).join("");
+  }
+
+  function itemHTML(it){
+    var b = badge(it);
+    var on = !!checks[it.id];
+    return ''
+      + '<article class="item' + (on ? ' done' : '') + '" data-id="' + it.id + '">'
+      +   '<button class="check" type="button" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + it.title + ' 완료">✓</button>'
+      +   '<div class="body">'
+      +     '<div class="row"><span class="badge ' + b.cls + '">' + b.text + '</span><h3 class="title">' + it.title + '</h3></div>'
+      +     '<p class="meta">' + it.meta + '</p>'
+      +     '<div class="detail"><div class="di"><p>' + it.detail + '</p></div></div>'
+      +   '</div>'
+      +   '<span class="chev" aria-hidden="true">›</span>'
+      + '</article>';
+  }
+
+  function sectionHTML(icon, name, list){
+    if (!list.length){
+      return '<section><h2 class="sec-head">' + icon + ' ' + name + '<span class="cnt">0</span></h2>'
+           + '<p class="empty">여기엔 아직 챙길 게 없어요 🐾</p></section>';
+    }
+    var done = list.filter(function(i){ return !!checks[i.id]; }).length;
+    return ''
+      + '<section>'
+      +   '<h2 class="sec-head">' + icon + ' ' + name
+      +     '<span class="cnt">' + done + '/' + list.length + '</span><span class="line"></span></h2>'
+      +   list.map(itemHTML).join("")
+      + '</section>';
+  }
+
+  function render(){
+    buildTabs();
+    var html = "";
+
+    if (current === "all"){
+      SECTIONS.forEach(function(s){
+        html += sectionHTML(s.icon, s.name, ITEMS.filter(function(i){ return i.cat === s.key; }));
+      });
+    } else if (current === "today"){
+      var due = ITEMS.filter(isDue).sort(function(a,b){ return dayDiff(a.due) - dayDiff(b.due); });
+      html += sectionHTML("⏰", "오늘 마감", due);
+    } else {
+      var s = SECTIONS.filter(function(x){ return x.key === current; })[0];
+      html += sectionHTML(s.icon, s.name, ITEMS.filter(function(i){ return i.cat === s.key; }));
+    }
+
+    boardEl.innerHTML = html;
+    updateProgress();
+  }
+
+  /* ---------- progress ---------- */
+  function updateProgress(){
+    var due = ITEMS.filter(isDue);
+    var total = ITEMS.filter(function(i){ return i.due && dayDiff(i.due) <= 0; }).length || due.length;
+    var done = due.filter(function(i){ return !!checks[i.id]; }).length;
+    var pct = total ? Math.round(done / total * 100) : 0;
+
+    document.getElementById("chipToday").textContent = String(total);
+    document.getElementById("progLabel").innerHTML = "오늘 챙길 것 <b>" + done + "</b> / " + total;
+    document.getElementById("progPct").textContent = pct + "%";
+    document.getElementById("progBar").style.width = pct + "%";
+    document.getElementById("progHint").textContent =
+      (total > 0 && done === total) ? "오늘 챙길 건 다 끝났어요 🎉" : "눌러서 오늘 마감만 모아 보기";
+
+    // section counters refresh
+    var heads = boardEl.querySelectorAll("section");
+    for (var s = 0; s < heads.length; s++){
+      var cnt = heads[s].querySelector(".cnt");
+      if (!cnt) continue;
+      var cards = heads[s].querySelectorAll(".item");
+      var d = 0;
+      for (var c = 0; c < cards.length; c++){
+        if (cards[c].classList.contains("done")) d++;
+      }
+      cnt.textContent = d + "/" + cards.length;
+    }
+  }
+
+  /* ---------- interactions ---------- */
+  boardEl.addEventListener("click", function(e){
+    var checkBtn = e.target.closest(".check");
+    if (checkBtn){
+      var card = checkBtn.closest(".item");
+      var id = card.getAttribute("data-id");
+      checks[id] = !checks[id];
+      card.classList.toggle("done", !!checks[id]);
+      checkBtn.setAttribute("aria-checked", checks[id] ? "true" : "false");
+      save();
+      updateProgress();
+      return;
+    }
+    var item = e.target.closest(".item");
+    if (item){ item.classList.toggle("open"); }
+  });
+
+  tabsEl.addEventListener("click", function(e){
+    var tab = e.target.closest(".tab");
+    if (!tab) return;
+    current = tab.getAttribute("data-tab");
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("prog").addEventListener("click", function(){
+    current = "today";
+    render();
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    if (!window.confirm("체크 표시를 모두 지울까요?")) return;
+    checks = {};
+    save();
+    render();
+  });
+
+  /* ---------- boot ---------- */
+  document.getElementById("updated").textContent = "업데이트 " + BUILD.slice(5);
+  document.getElementById("footTime").textContent = "마지막 업데이트 " + BUILD + " KST";
+  render();
+})();
+</script>
+</body>
+</html>
