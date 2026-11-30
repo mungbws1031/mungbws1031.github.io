@@ -110,15 +110,16 @@
   /* ---------- tabs ---------- */
   .tabs{
     position:sticky;top:0;z-index:8;
-    display:flex;flex-wrap:wrap;gap:7px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:7px;
     margin:12px -14px 0;padding:9px 14px 8px;
     background:linear-gradient(180deg,rgba(247,250,255,.97) 72%,rgba(247,250,255,0));
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   }
   .tab{
     flex:0 0 auto;
+    justify-content:center;
     font-family:inherit;
-    font-size:12.5px;font-weight:800;letter-spacing:-.2px;
+    font-size:12px;font-weight:800;letter-spacing:-.2px;
     color:var(--ink2);
     background:#ffffff;border:1px solid var(--line);
     border-radius:999px;padding:8px 13px;
@@ -380,7 +381,7 @@
     { key:"family", name:"아이들·가족", icon:"🏠" },
     { key:"diy",    name:"쇼핑·DIY",    icon:"🧴" },
     { key:"fan",    name:"팬 활동",     icon:"💙" },
-    { key:"life",   name:"프로젝트·생활", icon:"🛠️" }
+    { key:"life",   name:"프로젝트·생활", icon:"🛠️", tabName:"프로젝트" }
   ];
 
   var ITEMS = [
@@ -498,7 +499,7 @@
 
   function buildTabs(){
     var list = [{ key:"all", label:"전체" }, { key:"today", label:"오늘 마감" }]
-      .concat(SECTIONS.map(function(s){ return { key:s.key, label:s.name }; }));
+      .concat(SECTIONS.map(function(s){ return { key:s.key, label:(s.tabName || s.name) }; }));
 
     tabsEl.innerHTML = list.map(function(t){
       var n = (t.key === "all") ? ITEMS.length
