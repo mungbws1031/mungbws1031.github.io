@@ -110,13 +110,11 @@
   /* ---------- tabs ---------- */
   .tabs{
     position:sticky;top:0;z-index:8;
-    display:flex;gap:7px;overflow-x:auto;
+    display:flex;flex-wrap:wrap;gap:7px;
     margin:12px -14px 0;padding:9px 14px 8px;
-    background:linear-gradient(180deg,rgba(247,250,255,.96) 55%,rgba(247,250,255,0));
+    background:linear-gradient(180deg,rgba(247,250,255,.97) 72%,rgba(247,250,255,0));
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    scrollbar-width:none;
   }
-  .tabs::-webkit-scrollbar{display:none}
   .tab{
     flex:0 0 auto;
     font-family:inherit;
@@ -313,11 +311,16 @@
           <rect x="52" y="126" width="28" height="8" rx="3.5" fill="#ffe9a8"/>
         </g>
 
-        <!-- laptop lid (front of character) -->
+        <!-- laptop (lid seen from behind) -->
         <g>
-          <rect x="110" y="116" width="66" height="34" rx="7" fill="url(#lidG)"/>
-          <rect x="116" y="121" width="54" height="24" rx="4" fill="#e8f4ff" opacity=".55"/>
-          <circle cx="152" cy="133" r="5" fill="#ffd97a"/>
+          <path d="M115 122a7 7 0 0 1 7-7h44a7 7 0 0 1 7 7v26h-58z" fill="url(#lidG)"/>
+          <path d="M121 122a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v22h-46z" fill="#eaf5ff" opacity=".6"/>
+          <circle cx="143" cy="130" r="6" fill="#ffd97a"/>
+          <circle cx="135.4" cy="128.6" r="2.1" fill="#e8b44e" opacity=".55"/>
+          <circle cx="140.6" cy="125.6" r="2.1" fill="#e8b44e" opacity=".55"/>
+          <circle cx="145.4" cy="128.4" r="2.1" fill="#e8b44e" opacity=".55"/>
+          <circle cx="140.6" cy="131.4" r="2.1" fill="#e8b44e" opacity=".55"/>
+          <rect x="105" y="146" width="74" height="7" rx="3.5" fill="#9cb8d2"/>
         </g>
 
         <!-- mug -->
@@ -386,7 +389,7 @@
       detail:"둘 다 오늘(11/30) 마감이에요. 문항은 어제 브리핑에 정리해 뒀어요 — 답 번호만 알려 주시면 제가 대신 넣어 둘게요." },
 
     { id:"usb", cat:"family", title:"유치원 행사 참가비 입금",
-      meta:"오늘부터 12/3까지 · 발표회는 12/12(토) 17:00", due:"2026-12-03",
+      meta:"오늘부터 12/3까지 · 발표회는 12/12(토) 17:00", due:"2026-12-03", start:"2026-11-30",
       detail:"입금 기간이 오늘 시작돼요. 발표회는 12/12(토) 17:00~18:30, 우리 반은 3부라 16:15까지 도착하면 돼요. 복장은 흰 폴라티·청바지·흰 타이즈예요." },
 
     { id:"lecture", cat:"family", title:"겨울 특강 추첨 발표",
@@ -482,7 +485,10 @@
     return { text:"D-" + d, cls:"soon" };
   }
   function isDue(item){
-    return !!item.due && dayDiff(item.due) <= 0;
+    if (!item.due) return false;
+    if (dayDiff(item.due) <= 0) return true;
+    // 기간이 오늘 열린 항목(예: 입금 시작일)은 마감일까지 '오늘 챙길 것'에 남긴다
+    return !!item.start && dayDiff(item.start) <= 0;
   }
 
   /* ---------- render ---------- */
@@ -555,7 +561,7 @@
   /* ---------- progress ---------- */
   function updateProgress(){
     var due = ITEMS.filter(isDue);
-    var total = ITEMS.filter(function(i){ return i.due && dayDiff(i.due) <= 0; }).length || due.length;
+    var total = due.length;
     var done = due.filter(function(i){ return !!checks[i.id]; }).length;
     var pct = total ? Math.round(done / total * 100) : 0;
 
