@@ -134,6 +134,17 @@
     box-shadow:0 10px 18px -12px rgba(65,169,224,.95);
   }
   .tab.on i{color:rgba(255,255,255,.85)}
+  .tab.tab-ai{
+    grid-column:1 / -1;
+    background:linear-gradient(180deg,#ffffff,#eff9ff);
+    border-color:#d9ecfa;color:#2b83b3;
+  }
+  .tab.tab-ai i{color:#8ab6d0}
+  .tab.tab-ai.on{
+    background:var(--accent);border-color:transparent;color:#fff;
+    box-shadow:0 10px 18px -12px rgba(65,169,224,.95);
+  }
+  .tab.tab-ai.on i{color:rgba(255,255,255,.88)}
 
   /* ---------- sections + items ---------- */
   .sec-head{
@@ -215,6 +226,43 @@
     font-size:12.5px;font-weight:700;color:var(--ink3);
   }
 
+  /* ---------- ai board ---------- */
+  .ai-lead{
+    margin:16px 4px 10px;font-size:12px;font-weight:700;color:var(--ink2);line-height:1.55;
+  }
+  .ai-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .ai-sum-i{
+    background:#ffffff;border:1px solid #eef5fc;border-radius:16px;
+    padding:9px 6px 8px;text-align:center;
+    box-shadow:0 12px 24px -24px rgba(47,80,116,.9);
+  }
+  .ai-sum-i b{display:block;font-size:17px;line-height:1.1;color:#3d9d80;font-variant-numeric:tabular-nums}
+  .ai-sum-i span{display:block;margin-top:3px;font-size:9.5px;font-weight:800;color:var(--ink3)}
+  .ai-sum-i.wait b{color:#bd8e1c}
+  .ai-sum-i.plan b{color:#2b83b3}
+
+  .ai-card{
+    display:grid;grid-template-columns:24px 1fr;gap:9px;align-items:start;
+    background:#ffffff;border:1px solid #f0f6fc;border-left:3px solid #c3e8da;
+    border-radius:16px;padding:10px 12px 11px 10px;margin-bottom:8px;
+    box-shadow:0 12px 24px -26px rgba(47,80,116,.85);
+  }
+  .ai-card.wait{border-left-color:#f4d487}
+  .ai-card.plan{border-left-color:#b8daf0}
+  .ai-ico{font-size:14px;line-height:1.55;text-align:center}
+  .ai-row{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}
+  .ai-title{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.35px;line-height:1.35;color:var(--ink)}
+  .ai-badge{
+    flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:-.1px;
+    padding:2.5px 7px;border-radius:999px;white-space:nowrap;
+    background:#eaf8f3;color:#369a7b;
+  }
+  .ai-badge.wait{background:#fdf4dc;color:#a9801a}
+  .ai-badge.plan{background:#e9f4fd;color:#2b83b3}
+  .ai-when{margin-top:3px;font-size:10.5px;font-weight:800;color:#9dafc0;font-variant-numeric:tabular-nums}
+  .ai-desc{margin:3px 0 0;font-size:11.5px;font-weight:600;color:#6d8299;line-height:1.5}
+  .ai-note{margin:12px 2px 0;text-align:center;font-size:10.5px;font-weight:700;color:#b7c5d3;line-height:1.5}
+
   footer{margin-top:22px;text-align:center}
   .foot-mark{font-size:11px;font-weight:800;color:#a9b9c9;letter-spacing:.2px}
   .foot-time{font-size:10.5px;font-weight:700;color:#bcc9d6;margin-top:4px}
@@ -236,7 +284,7 @@
   <header class="hero">
     <div class="hero-top">
       <div class="brand"><span class="dot"></span>멍멍 비서실</div>
-      <div class="updated" id="updated">업데이트 11.30 13:46</div>
+      <div class="updated" id="updated">업데이트 11.30 15:12</div>
     </div>
 
     <div class="scene">
@@ -367,7 +415,7 @@
 
   <footer>
     <div class="foot-mark">멍멍 비서실 · made by 멍멍 🐾</div>
-    <div class="foot-time" id="footTime">마지막 업데이트 2026.11.30 13:46 KST</div>
+    <div class="foot-time" id="footTime">마지막 업데이트 2026.11.30 15:12 KST</div>
     <button class="reset" id="reset" type="button">체크 초기화</button>
   </footer>
 </div>
@@ -376,7 +424,7 @@
 (function(){
   "use strict";
 
-  var BUILD = "2026.11.30 13:46";
+  var BUILD = "2026.11.30 15:12";
   var STORE_KEY = "pickle-office:checks:v1";
 
   var SECTIONS = [
@@ -407,9 +455,9 @@
       meta:"12/8 10:00~13:00 · 신청 마감 12/3", due:"2026-12-03",
       detail:"학교 학부모 대상 디지털 성폭력 예방교육이에요. 신청은 12/3까지라 이번 주 안에 결정하면 돼요." },
 
-    { id:"materials", cat:"diy", title:"DIY 재료 오후 3시 출고 확인",
-      meta:"나눔용 핸드크림·샴푸바 재료", due:"2026-11-30",
-      detail:"아직 '상품준비중'이에요. 오후 3시에 다시 확인하고, 그때도 안 움직이면 제가 판매처에 문의 넣어 둘게요." },
+    { id:"materials", cat:"diy", title:"DIY 재료 출고 문의 · 답변 대기",
+      meta:"1:1 출고 문의 접수 완료 · 매일 15:00 자동 확인", due:"2026-11-30",
+      detail:"오늘 오후 3시까지 재료 12건이 모두 '상품준비중'이라 판매처에 1:1 출고 문의를 넣어 뒀어요(15:03 접수). 답변이나 송장이 잡히면 바로 알려 드릴게요 — 따로 하실 일은 없어요." },
 
     { id:"desk", cat:"diy", title:"작업용 접이식 책상 선택",
       meta:"1200×600 · 후보 비교 중", due:null,
@@ -454,6 +502,37 @@
     { id:"subs", cat:"life", title:"월간 구독 정리",
       meta:"AI 2 · 디자인 1 · OTT 2", due:null,
       detail:"안 쓰는 정기결제를 정리하는 중이에요. 남길 것과 끊을 것만 알려 주시면 해지까지 진행할게요." }
+  ];
+
+  /* AI 작업 현황판 — 멍멍이가 뒤에서 돌리는 일들 */
+  var AI_TASKS = [
+    { g:"auto", icon:"☀️", title:"매일 아침 브리핑 & 대시보드 갱신", when:"매일 06:31",
+      st:["run","🟢 가동중"],
+      desc:"메일·일정·학교/유치원 공지·쇼핑 소식을 훑어 아침 브리핑을 만들고, 이 화면도 새로 그려 둬요." },
+
+    { g:"auto", icon:"🛡️", title:"커뮤니티 모니터링", when:"2시간 간격",
+      st:["run","🟢 가동중"],
+      desc:"비방·악플이 올라오는지 상시 살펴요. 지금은 이상 없음이에요." },
+
+    { g:"auto", icon:"📦", title:"DIY 재료 출고·답변 추적", when:"1:1 문의 접수 · 매일 15:00",
+      st:["wait","🟡 답변 대기"],
+      desc:"오늘 오후 3시까지 출고가 없어 판매자에게 1:1 출고 문의를 넣었어요(15:03). 답변이나 송장이 등록되면 바로 알려드려요." },
+
+    { g:"auto", icon:"💰", title:"포인트 자동 적립 · 구매확정 체크", when:"매일 09:00",
+      st:["run","🟢 가동중"],
+      desc:"클릭 적립을 챙기고, 배송이 끝난 주문은 구매확정까지 처리해요." },
+
+    { g:"auto", icon:"🗳️", title:"최애 본선 투표 알림", when:"매일 12:30 · 마감 D-15",
+      st:["run","🟢 가동중"],
+      desc:"점심시간마다 출석체크와 무료 광고 리마인드를 보내 드려요." },
+
+    { g:"plan", icon:"🎨", title:"겨울 특강 추첨 발표 확인", when:"12/2(수) 17:05",
+      st:["plan","📅 예약됨"],
+      desc:"발표 5분 뒤 결과를 확인해 알려드리고, 당첨되면 수업 일정까지 캘린더에 넣어 둘게요." },
+
+    { g:"plan", icon:"👶", title:"휴직 확인서 · 급여 추적", when:"12/1(화) · 12/7(월) · 1/1(금)",
+      st:["plan","📅 예약됨"],
+      desc:"전산 확인서 등록을 점검하고, 첫 급여 신청 시점을 놓치지 않게 챙겨 드려요." }
   ];
 
   /* ---------- state ---------- */
@@ -509,7 +588,14 @@
             : ITEMS.filter(function(i){ return i.cat === t.key; }).length;
       return '<button class="tab' + (t.key === current ? ' on' : '') + '" type="button" data-tab="' + t.key + '">'
            + t.label + ' <i>' + n + '</i></button>';
-    }).join("");
+    }).join("")
+      + '<button class="tab tab-ai' + (current === "ai" ? ' on' : '') + '" type="button" data-tab="ai">'
+      +   '🤖 AI 작업 현황판 <i>' + aiCount("run") + ' 가동 · ' + aiCount("wait") + ' 대기 · ' + aiCount("plan") + ' 예약</i>'
+      + '</button>';
+  }
+
+  function aiCount(k){
+    return AI_TASKS.filter(function(t){ return t.st[0] === k; }).length;
   }
 
   function itemHTML(it){
@@ -541,6 +627,38 @@
       + '</section>';
   }
 
+  function aiCardHTML(t){
+    return ''
+      + '<article class="ai-card ' + t.st[0] + '">'
+      +   '<span class="ai-ico" aria-hidden="true">' + t.icon + '</span>'
+      +   '<div class="ai-main">'
+      +     '<div class="ai-row"><h3 class="ai-title">' + t.title + '</h3>'
+      +       '<span class="ai-badge ' + t.st[0] + '">' + t.st[1] + '</span></div>'
+      +     '<div class="ai-when">' + t.when + '</div>'
+      +     '<p class="ai-desc">' + t.desc + '</p>'
+      +   '</div>'
+      + '</article>';
+  }
+
+  function aiSectionHTML(){
+    var auto = AI_TASKS.filter(function(t){ return t.g === "auto"; });
+    var plan = AI_TASKS.filter(function(t){ return t.g === "plan"; });
+    return ''
+      + '<section class="ai-board">'
+      +   '<p class="ai-lead">멍멍이가 뒤에서 돌리는 일들이에요. 달라지는 게 있으면 먼저 알려드려요.</p>'
+      +   '<div class="ai-sum">'
+      +     '<div class="ai-sum-i"><b>' + aiCount("run") + '</b><span>🟢 가동중</span></div>'
+      +     '<div class="ai-sum-i wait"><b>' + aiCount("wait") + '</b><span>🟡 답변 대기</span></div>'
+      +     '<div class="ai-sum-i plan"><b>' + aiCount("plan") + '</b><span>📅 예약됨</span></div>'
+      +   '</div>'
+      +   '<h2 class="sec-head">🤖 실시간·정기 자동 작업<span class="cnt">' + auto.length + '</span><span class="line"></span></h2>'
+      +   auto.map(aiCardHTML).join("")
+      +   '<h2 class="sec-head">📌 예약·대기 작업<span class="cnt">' + plan.length + '</span><span class="line"></span></h2>'
+      +   plan.map(aiCardHTML).join("")
+      +   '<p class="ai-note">이 화면은 ' + BUILD + ' 기준이에요. 상태가 바뀌면 알림으로 알려드려요.</p>'
+      + '</section>';
+  }
+
   function render(){
     buildTabs();
     var html = "";
@@ -549,9 +667,12 @@
       SECTIONS.forEach(function(s){
         html += sectionHTML(s.icon, s.name, ITEMS.filter(function(i){ return i.cat === s.key; }));
       });
+      html += aiSectionHTML();
     } else if (current === "today"){
       var due = ITEMS.filter(isDue).sort(function(a,b){ return dayDiff(a.due) - dayDiff(b.due); });
       html += sectionHTML("⏰", "오늘 마감", due);
+    } else if (current === "ai"){
+      html += aiSectionHTML();
     } else {
       var s = SECTIONS.filter(function(x){ return x.key === current; })[0];
       html += sectionHTML(s.icon, s.name, ITEMS.filter(function(i){ return i.cat === s.key; }));
@@ -581,6 +702,7 @@
       var cnt = heads[s].querySelector(".cnt");
       if (!cnt) continue;
       var cards = heads[s].querySelectorAll(".item");
+      if (!cards.length) continue;
       var d = 0;
       for (var c = 0; c < cards.length; c++){
         if (cards[c].classList.contains("done")) d++;
