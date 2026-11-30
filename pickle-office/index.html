@@ -263,6 +263,105 @@
   .ai-desc{margin:3px 0 0;font-size:11.5px;font-weight:600;color:#6d8299;line-height:1.5}
   .ai-note{margin:12px 2px 0;text-align:center;font-size:10.5px;font-weight:700;color:#b7c5d3;line-height:1.5}
 
+  /* ---------- meal plan ---------- */
+  .tab.tab-meal{
+    grid-column:1 / -1;
+    background:linear-gradient(180deg,#fffdf8,#fdf3e2);
+    border-color:#f6e6c9;color:#a5762a;
+  }
+  .tab.tab-meal i{color:#c9a86a}
+  .tab.tab-meal.on{
+    background:linear-gradient(180deg,#ffb469,#ff9a45);
+    border-color:transparent;color:#fff;
+    box-shadow:0 10px 18px -12px rgba(255,154,69,.95);
+  }
+  .tab.tab-meal.on i{color:rgba(255,255,255,.9)}
+
+  .meal-lead{margin:16px 4px 0;font-size:12px;font-weight:700;color:var(--ink2);line-height:1.55}
+  .weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:11px 2px 0}
+  .wk{
+    font-family:inherit;font-size:12px;font-weight:800;color:#a2907a;
+    background:#ffffff;border:1px solid #f4e8d5;border-radius:15px;
+    padding:9px 3px 8px;cursor:pointer;line-height:1.15;
+    transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+  }
+  .wk span{display:block;margin-top:3px;font-size:9px;font-weight:800;color:#c8b9a3}
+  .wk.on{
+    background:linear-gradient(180deg,#ffb469,#ff9a45);border-color:transparent;color:#fff;
+    box-shadow:0 10px 18px -14px rgba(255,154,69,.95);
+  }
+  .wk.on span{color:rgba(255,255,255,.92)}
+
+  .meal-card{
+    background:#ffffff;border:1px solid #f6efe2;border-radius:20px;
+    box-shadow:var(--shadow);padding:13px 14px 8px;margin-top:10px;
+  }
+  .meal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .meal-head h3{margin:0;font-size:14px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
+  .meal-tag{
+    flex:0 0 auto;font-size:10px;font-weight:800;color:#a5762a;
+    background:#fff3df;border-radius:999px;padding:3px 8px;white-space:nowrap;
+  }
+  .meal-note{margin:5px 0 2px;font-size:11.5px;font-weight:600;color:#9a8a76;line-height:1.5}
+
+  .day{
+    display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;
+    padding:8px 4px;border-top:1px dashed #f1ebdf;
+  }
+  .day-label{
+    width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+    font-size:12px;font-weight:800;background:#f8f5ef;color:#8b7c68;
+  }
+  .day.today{background:#fff9ec;border-radius:14px;border-top-color:transparent;padding:8px}
+  .day.today .day-label{
+    background:linear-gradient(180deg,#ffdc84,#ffc94f);color:#7a5a12;
+    box-shadow:0 6px 12px -8px rgba(255,201,79,.95);
+  }
+  .day-menu{margin:0;font-size:12.6px;font-weight:700;color:#4c5c6d;line-height:1.5;letter-spacing:-.2px}
+  .day-menu em{
+    font-style:normal;font-size:9.5px;font-weight:800;color:#a5762a;
+    background:#ffe9b8;border-radius:999px;padding:2px 6px;margin-right:5px;vertical-align:1px;
+  }
+  .day-menu .sub{display:block;font-size:11.6px;font-weight:700;color:#8ca0b2;margin-top:2px}
+  .day-menu .sub b{font-weight:800;color:#a5b4c2;margin-right:3px}
+
+  .morn{display:flex;flex-wrap:wrap;gap:5px;margin:0 3px}
+  .morn span{
+    font-size:11px;font-weight:700;color:#7d6a52;
+    background:#fff6e9;border:1px solid #f8e9cf;border-radius:999px;padding:4px 9px;
+  }
+  .pc{
+    display:grid;grid-template-columns:22px 1fr;gap:8px;
+    background:#ffffff;border:1px solid #f6efe2;border-radius:16px;
+    padding:10px 12px;margin-bottom:7px;
+    box-shadow:0 12px 22px -26px rgba(47,80,116,.9);
+  }
+  .pc .ico{font-size:13px;line-height:1.5;text-align:center}
+  .pc b{display:block;font-size:12.2px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+  .pc p{margin:2px 0 0;font-size:11.5px;font-weight:600;color:#7d8d9d;line-height:1.5}
+  .buy{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 2px}
+  .buy div{background:#ffffff;border:1px solid #f6efe2;border-radius:16px;padding:10px 11px}
+  .buy span{display:block;font-size:10.5px;font-weight:800;color:#b7a58d}
+  .buy b{display:block;margin-top:2px;font-size:12.5px;font-weight:800;color:#4c5c6d;font-variant-numeric:tabular-nums}
+  .buy p{margin:3px 0 0;font-size:11px;font-weight:600;color:#8ca0b2;line-height:1.45}
+  .meal-foot{margin:12px 2px 0;text-align:center;font-size:10.5px;font-weight:700;color:#c2b5a4;line-height:1.5}
+
+  .meal-teaser{margin-top:8px}
+  .mt-card{
+    background:linear-gradient(180deg,#fffdf8,#fdf5e8);
+    border:1px solid #f8ecd8;border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);
+  }
+  .mt-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .mt-top b{font-size:12.5px;font-weight:800;color:#a5762a;letter-spacing:-.2px}
+  .mt-card p{margin:6px 0 0;font-size:13px;font-weight:800;color:var(--ink);line-height:1.45;letter-spacing:-.25px}
+  .mt-card small{display:block;margin-top:4px;font-size:11px;font-weight:700;color:#a8988a;line-height:1.5}
+  .mt-open{
+    margin-top:10px;width:100%;font-family:inherit;
+    font-size:11.5px;font-weight:800;color:#a5762a;
+    background:#ffffff;border:1px solid #f6e6c9;border-radius:12px;
+    padding:8px;cursor:pointer;
+  }
+
   footer{margin-top:22px;text-align:center}
   .foot-mark{font-size:11px;font-weight:800;color:#a9b9c9;letter-spacing:.2px}
   .foot-time{font-size:10.5px;font-weight:700;color:#bcc9d6;margin-top:4px}
@@ -284,7 +383,7 @@
   <header class="hero">
     <div class="hero-top">
       <div class="brand"><span class="dot"></span>멍멍 비서실</div>
-      <div class="updated" id="updated">업데이트 11.30 15:12</div>
+      <div class="updated" id="updated">업데이트 11.30 16:58</div>
     </div>
 
     <div class="scene">
@@ -415,7 +514,7 @@
 
   <footer>
     <div class="foot-mark">멍멍 비서실 · made by 멍멍 🐾</div>
-    <div class="foot-time" id="footTime">마지막 업데이트 2026.11.30 15:12 KST</div>
+    <div class="foot-time" id="footTime">마지막 업데이트 2026.11.30 16:58 KST</div>
     <button class="reset" id="reset" type="button">체크 초기화</button>
   </footer>
 </div>
@@ -424,7 +523,7 @@
 (function(){
   "use strict";
 
-  var BUILD = "2026.11.30 15:12";
+  var BUILD = "2026.11.30 16:58";
   var STORE_KEY = "pickle-office:checks:v1";
 
   var SECTIONS = [
@@ -535,6 +634,77 @@
       desc:"전산 확인서 등록을 점검하고, 첫 급여 신청 시점을 놓치지 않게 챙겨 드려요." }
   ];
 
+  /* 4주 집밥 식단 — 노션 '한 달 집밥 식단'에서 식탁용으로 옮긴 요약 (아이는 첫째·둘째로만) */
+  var MEAL_START = new Date(2026, 10, 30);   /* 1주차 월요일 */
+  var WEEKDAY = ["일","월","화","수","목","금","토"];
+  var mealWeek = null;
+
+  var WEEKS = [
+    { n:1, theme:"보유 재료 소진", short:"재료 소진",
+      note:"알배추 한 포기 · 양배추 반쪽 · 두부 · 계란부터 비우는 주",
+      days:[
+        { d:"월", menu:"알배추 대패삼겹 나베 · 두부부침 · 김" },
+        { d:"화", menu:"대패삼겹 양배추볶음밥 · 계란국" },
+        { d:"수", menu:"라면 + 군만두" },
+        { d:"목", menu:"닭정육 간장구이(둘째) · 소시지어묵볶음(첫째) · 양배추샐러드" },
+        { d:"금", menu:"앞다리 김치찌개 · 계란말이 · 김" },
+        { d:"토", lunch:"카레라이스 + 군만두", dinner:"앞다리 제육 · 배추된장국" },
+        { d:"일", lunch:"김치볶음밥", dinner:"어묵잔치국수" }
+      ] },
+
+    { n:2, theme:"대용량 소분 활용", short:"소분 활용",
+      note:"쟁여 둔 대패삼겹 · 앞다리 · 닭정육을 한 끼씩 꺼내 쓰는 주",
+      days:[
+        { d:"월", menu:"콩나물 대패삼겹 불고기(안 매운 간장) · 계란찜" },
+        { d:"화", menu:"버터 간장계란밥 + 군만두 · 두부된장국" },
+        { d:"수", menu:"라면 + 주먹밥" },
+        { d:"목", menu:"소시지야채볶음 · 어묵탕 · 김" },
+        { d:"금", menu:"짜장라이스(앞다리 + 감자·양파) · 계란후라이" },
+        { d:"토", lunch:"짜장우동", dinner:"순살 닭갈비(둘째) · 대패숙주볶음(첫째)" },
+        { d:"일", lunch:"유부초밥 또는 김밥", dinner:"소고기·참치 미역국 · 두부조림" }
+      ] },
+
+    { n:3, theme:"찌개·볶음밥 가성비", short:"찌개·볶음",
+      note:"찌개 하나에 볶음밥 하나 — 장바구니가 가벼운 주",
+      days:[
+        { d:"월", menu:"참치김치찌개 · 계란말이 · 김" },
+        { d:"화", menu:"대패삼겹 김치볶음밥 · 계란국" },
+        { d:"수", menu:"라면 + 군만두" },
+        { d:"목", menu:"닭정육 소금구이(둘째) · 감자채볶음·소시지(첫째)" },
+        { d:"금", menu:"순두부찌개(어른용만 매운맛) · 어묵볶음 · 김" },
+        { d:"토", lunch:"떡볶이 + 군만두 + 어묵", dinner:"앞다리 수육(또는 보쌈) · 겉절이" },
+        { d:"일", lunch:"계란볶음밥", dinner:"만둣국(남은 만두 + 계란)" }
+      ] },
+
+    { n:4, theme:"냉파 & 월말 정리", short:"냉파 정리",
+      note:"냉장고 자투리로 돌리고 다음 달 장보기를 준비하는 주",
+      days:[
+        { d:"월", menu:"부대찌개(소시지·두부·라면사리) · 김" },
+        { d:"화", menu:"비빔밥(남은 채소 + 계란후라이 + 버터)" },
+        { d:"수", menu:"라면 + 군만두" },
+        { d:"목", menu:"간장찜닭(둘째) · 돼지불고기·소시지(첫째)" },
+        { d:"금", menu:"카레라이스(냉장고 채소 전부) · 계란국" },
+        { d:"토", lunch:"카레볶음밥 + 군만두", dinner:"대패삼겹 구이 · 파채/쌈" },
+        { d:"일", lunch:"토스트 또는 팬케이크", dinner:"콩나물국밥(또는 된장찌개)" }
+      ] }
+  ];
+
+  var MEAL_PRINCIPLES = [
+    { ico:"🍜", t:"수요일은 라면 + 군만두", p:"주중 한 번은 무조건 이 조합이에요. 장보는 날이 밀려도 수요일 저녁은 걱정 없어요." },
+    { ico:"🍗", t:"닭고기는 둘째 몫만", p:"닭고기 메뉴는 둘째 그릇으로만 만들고, 첫째는 소시지·어묵·돼지고기로 바꿔 줘요." },
+    { ico:"🌶️", t:"매운 찌개는 어른용만", p:"순두부찌개처럼 매운 건 어른용으로 따로 끓이고, 아이 몫은 안 맵게 덜어 내요." },
+    { ico:"🧺", t:"주말 점심은 냉장고 정리", p:"토·일 점심은 남은 재료부터 쓰고, 일요일 저녁은 다음 장보기 전에 냉장고를 비워요." },
+    { ico:"❄️", t:"고기는 사 온 날 소분", p:"대패·앞다리·닭정육은 바로 한 끼씩 납작하게 소분 냉동. 볶음·찌개엔 라드유가 고소하고 단가도 싸요." }
+  ];
+
+  var MEAL_MORNING = ["간장버터계란밥","버터계란토스트","주먹밥 + 계란국","두부부침 + 김","시리얼"];
+
+  function weekAt(d){
+    var days = Math.round((startOfDay(d) - MEAL_START) / 86400000);
+    var i = Math.floor(days / 7) % 4;
+    return i < 0 ? i + 4 : i;
+  }
+
   /* ---------- state ---------- */
   var checks = {};
   try {
@@ -589,6 +759,9 @@
       return '<button class="tab' + (t.key === current ? ' on' : '') + '" type="button" data-tab="' + t.key + '">'
            + t.label + ' <i>' + n + '</i></button>';
     }).join("")
+      + '<button class="tab tab-meal' + (current === "meal" ? ' on' : '') + '" type="button" data-tab="meal">'
+      +   '🍽️ 집밥 식단 <i>4주 · 28일</i>'
+      + '</button>'
       + '<button class="tab tab-ai' + (current === "ai" ? ' on' : '') + '" type="button" data-tab="ai">'
       +   '🤖 AI 작업 현황판 <i>' + aiCount("run") + ' 가동 · ' + aiCount("wait") + ' 대기 · ' + aiCount("plan") + ' 예약</i>'
       + '</button>';
@@ -659,6 +832,82 @@
       + '</section>';
   }
 
+  function mealHTML(){
+    if (mealWeek === null) mealWeek = weekAt(NOW);
+    var w = WEEKS[mealWeek];
+    var rot = weekAt(NOW);
+    var tIdx = NOW.getDay();
+
+    var wkBtns = WEEKS.map(function(x, xi){
+      var isRot = xi === rot;
+      return '<button class="wk' + (xi === mealWeek ? ' on' : '') + '" type="button" data-week="' + xi + '">'
+           + x.n + '주차<span>' + (isRot ? '이번 주' : x.short) + '</span></button>';
+    }).join("");
+
+    var days = w.days.map(function(day, di){
+      var isToday = (di === tIdx && mealWeek === rot);
+      var pill = isToday ? '<em>오늘</em>' : '';
+      var inner;
+      if (day.lunch){
+        inner = '<span class="sub">' + pill + '<b>점심</b>' + day.lunch + '</span>'
+              + '<span class="sub"><b>저녁</b>' + day.dinner + '</span>';
+      } else {
+        inner = pill + day.menu;
+      }
+      return '<div class="day' + (isToday ? ' today' : '') + '">'
+           +   '<span class="day-label">' + day.d + '</span>'
+           +   '<p class="day-menu">' + inner + '</p>'
+           + '</div>';
+    }).join("");
+
+    var morn = MEAL_MORNING.map(function(m){ return '<span>' + m + '</span>'; }).join("");
+
+    var pr = MEAL_PRINCIPLES.map(function(p){
+      return '<div class="pc"><span class="ico" aria-hidden="true">' + p.ico + '</span>'
+           +   '<div><b>' + p.t + '</b><p>' + p.p + '</p></div></div>';
+    }).join("");
+
+    return ''
+      + '<section class="meal">'
+      +   '<p class="meal-lead">한 달 약 45만 원으로 돌리는 4주 집밥이에요. 주차를 눌러 바꿔 볼 수 있어요.</p>'
+      +   '<div class="weeks">' + wkBtns + '</div>'
+      +   '<div class="meal-card">'
+      +     '<div class="meal-head"><h3>' + w.n + '주차 · ' + w.theme + '</h3>'
+      +       '<span class="meal-tag">' + (mealWeek === rot ? '이번 주' : '돌려쓰기') + '</span></div>'
+      +     '<p class="meal-note">' + w.note + '</p>'
+      +     days
+      +   '</div>'
+      +   '<h2 class="sec-head">🥣 평일 아침 고정 5가지<span class="cnt">5</span><span class="line"></span></h2>'
+      +   '<div class="morn">' + morn + '</div>'
+      +   '<h2 class="sec-head">📌 이 집밥의 규칙<span class="cnt">5</span><span class="line"></span></h2>'
+      +   pr
+      +   '<h2 class="sec-head">🛒 장보기 구조<span class="cnt">월 45만</span><span class="line"></span></h2>'
+      +   '<div class="buy">'
+      +     '<div><span>월 1회 쟁여템</span><b>약 15만 원</b><p>라드유 · 버터 · 김 · 군만두 2kg · 라면 · 카레/짜장 · 대패 2kg · 앞다리 2kg · 닭정육 1kg</p></div>'
+      +     '<div><span>주 1회 신선</span><b>약 7.5만 원 × 4주</b><p>우유 · 계란 · 두부 · 어묵 · 소시지 · 채소 · 과일</p></div>'
+      +   '</div>'
+      +   '<p class="meal-foot">쟁여템을 줄이면 40만 원 초반, 과일·간식이 늘면 50만 원까지 — 이 안에서 조정해요.</p>'
+      + '</section>';
+  }
+
+  function mealTeaserHTML(){
+    var w = WEEKS[weekAt(NOW)];
+    var day = w.days[NOW.getDay()];
+    var txt = day.lunch
+      ? '점심 ' + day.lunch + ' · 저녁 ' + day.dinner
+      : day.menu;
+    return ''
+      + '<section class="meal-teaser">'
+      +   '<div class="mt-card">'
+      +     '<div class="mt-top"><b>🍽️ 오늘의 집밥 · ' + WEEKDAY[NOW.getDay()] + '요일</b>'
+      +       '<span class="meal-tag">' + w.n + '주차</span></div>'
+      +     '<p>' + txt + '</p>'
+      +     '<small>평일 아침은 5가지 돌려쓰기 — ' + MEAL_MORNING.join(' · ') + '</small>'
+      +     '<button class="mt-open" type="button">4주 식단 전체 보기 ›</button>'
+      +   '</div>'
+      + '</section>';
+  }
+
   function render(){
     buildTabs();
     var html = "";
@@ -668,11 +917,14 @@
         html += sectionHTML(s.icon, s.name, ITEMS.filter(function(i){ return i.cat === s.key; }));
       });
       html += aiSectionHTML();
+      html += mealTeaserHTML();
     } else if (current === "today"){
       var due = ITEMS.filter(isDue).sort(function(a,b){ return dayDiff(a.due) - dayDiff(b.due); });
       html += sectionHTML("⏰", "오늘 마감", due);
     } else if (current === "ai"){
       html += aiSectionHTML();
+    } else if (current === "meal"){
+      html += mealHTML();
     } else {
       var s = SECTIONS.filter(function(x){ return x.key === current; })[0];
       html += sectionHTML(s.icon, s.name, ITEMS.filter(function(i){ return i.cat === s.key; }));
@@ -713,6 +965,20 @@
 
   /* ---------- interactions ---------- */
   boardEl.addEventListener("click", function(e){
+    var wk = e.target.closest(".wk");
+    if (wk){
+      mealWeek = Number(wk.getAttribute("data-week"));
+      render();
+      return;
+    }
+
+    if (e.target.closest(".mt-open")){
+      current = "meal";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
     var checkBtn = e.target.closest(".check");
     if (checkBtn){
       var card = checkBtn.closest(".item");
