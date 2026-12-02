@@ -450,7 +450,7 @@
   <header class="hero">
     <div class="hero-top">
       <div class="brand"><span class="dot"></span>멍멍 비서실</div>
-      <div class="updated" id="updated">업데이트 12.02 06:40</div>
+      <div class="updated" id="updated">업데이트 12.02 16:41</div>
     </div>
 
     <div class="hero-copy">
@@ -539,7 +539,7 @@
 
   <footer>
     <div class="foot-mark">멍멍 비서실 · made by 멍멍 🐾</div>
-    <div class="foot-time" id="footTime">마지막 업데이트 2026.12.02 06:40 KST</div>
+    <div class="foot-time" id="footTime">마지막 업데이트 2026.12.02 16:41 KST</div>
     <button class="reset" id="reset" type="button">체크 초기화</button>
   </footer>
 </div>
@@ -548,7 +548,7 @@
 (function(){
   "use strict";
 
-  var BUILD = "2026.12.02 06:40";
+  var BUILD = "2026.12.02 16:41";
   var STORE_KEY = "pickle-office:checks:v1";
 
   var SECTIONS = [
@@ -602,6 +602,21 @@
     { id:"festival", cat:"family", title:"주말 가족 나들이 후보",
       meta:"12/4~6 · 유성온천 크리스마스축제 · 유림공원", due:null,
       detail:"금~일 유림공원 동편광장에서 크리스마스마켓·체험부스가 열려요(11:00~21:00). 12/4 18:00 개막공연과 드론 라이트쇼도 있어요. 토·일 비 예보가 있어서 실내 위주로 볼지 정하면 좋아요." },
+
+    { id:"vacation2", cat:"family", title:"둘째 겨울방학 (12/21~1/1)",
+      meta:"12/21(월)~1/1(금) · 방학식 12/18 · 개학 1/5 · 방학 돌봄 12/23~31",
+      span:["2026-12-21","2027-01-01"],
+      detail:"유치원 방학식이 12/18이고 12/21부터 1/1까지 쉬어요. 12/21~25는 미운영이라 집에서 보내고, 12/23~31은 방학 돌봄이 열려요. 개학은 1/5이에요." },
+
+    { id:"vacation1", cat:"family", title:"첫째 겨울방학 (12/29~1/22)",
+      meta:"12/29(화)~1/22(금) · 방학식 12/28 · 개학 1/25",
+      span:["2026-12-29","2027-01-22"],
+      detail:"방학식은 12/28, 개학은 1/25예요. 둘째 방학(12/29~1/1)과 나흘이 겹쳐서 그동안은 두 아이가 모두 집에 있어요." },
+
+    { id:"springbreak1", cat:"family", title:"첫째 봄방학 (2/8~2/26)",
+      meta:"2/8(월)~2/26(금) · 종업식 2/5 · 3월 새 학기 개학",
+      span:["2027-02-08","2027-02-26"],
+      detail:"학년말 방학이에요. 2/5 종업식 뒤 2/8부터 2/26까지 쉬고, 3월에 새 학기로 올라가요. 3월 개학일이 확정되면 다시 알려 드릴게요." },
 
     { id:"dawn", cat:"diy", title:"새벽배송 도착 확인",
       meta:"오늘(12/2) 07:00까지 · 이번 주 식단 재료", due:"2026-12-02",
@@ -797,6 +812,13 @@
     return Math.round((parseYMD(due) - TODAY) / 86400000);
   }
   function badge(item){
+    // 기간 일정(방학 등)은 시작·종료 사이의 상태를 배지로 보여 준다
+    if (item.span){
+      var s0 = dayDiff(item.span[0]), e0 = dayDiff(item.span[1]);
+      if (s0 > 0)  return { text:"시작 D-" + s0, cls:"soon" };
+      if (e0 >= 0) return { text:"방학 중", cls:"today" };
+      return { text:"방학 끝", cls:"past" };
+    }
     if (!item.due) return { text:"진행 중", cls:"keep" };
     var d = dayDiff(item.due);
     if (d < 0)  return { text:(-d) + "일 지남", cls:"past" };
@@ -805,6 +827,7 @@
     return { text:"D-" + d, cls:"soon" };
   }
   function isDue(item){
+    if (item.span) return false;   // 방학 같은 기간 일정은 마감 목록에 넣지 않는다
     if (!item.due) return false;
     if (dayDiff(item.due) <= 0) return true;
     // 기간이 오늘 열린 항목(예: 입금 시작일)은 마감일까지 '오늘 챙길 것'에 남긴다
