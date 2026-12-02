@@ -297,7 +297,7 @@
   .ai-lead{
     margin:16px 4px 10px;font-size:12px;font-weight:700;color:var(--ink2);line-height:1.55;
   }
-  .ai-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .ai-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
   .ai-sum-i{
     background:#ffffff;border:1px solid #eef5fc;border-radius:16px;
     padding:9px 6px 8px;text-align:center;
@@ -307,6 +307,7 @@
   .ai-sum-i span{display:block;margin-top:3px;font-size:9.5px;font-weight:800;color:var(--ink3)}
   .ai-sum-i.wait b{color:#bd8e1c}
   .ai-sum-i.plan b{color:#2b83b3}
+  .ai-sum-i.work b{color:#6f5bb8}
 
   .ai-card{
     display:grid;grid-template-columns:24px 1fr;gap:9px;align-items:start;
@@ -316,6 +317,7 @@
   }
   .ai-card.wait{border-left-color:#f4d487}
   .ai-card.plan{border-left-color:#b8daf0}
+  .ai-card.work{border-left-color:#cbbdf0}
   .ai-ico{font-size:14px;line-height:1.55;text-align:center}
   .ai-row{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}
   .ai-title{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.35px;line-height:1.35;color:var(--ink)}
@@ -326,6 +328,7 @@
   }
   .ai-badge.wait{background:#fdf4dc;color:#a9801a}
   .ai-badge.plan{background:#e9f4fd;color:#2b83b3}
+  .ai-badge.work{background:#f1ecfd;color:#6f5bb8}
   .ai-when{margin-top:3px;font-size:10.5px;font-weight:800;color:#9dafc0;font-variant-numeric:tabular-nums}
   .ai-desc{margin:3px 0 0;font-size:11.5px;font-weight:600;color:#6d8299;line-height:1.5}
   .ai-note{margin:12px 2px 0;text-align:center;font-size:10.5px;font-weight:700;color:#b7c5d3;line-height:1.5}
@@ -450,12 +453,12 @@
   <header class="hero">
     <div class="hero-top">
       <div class="brand"><span class="dot"></span>멍멍 비서실</div>
-      <div class="updated" id="updated">업데이트 12.02 16:41</div>
+      <div class="updated" id="updated">업데이트 12.03 06:45</div>
     </div>
 
     <div class="hero-copy">
-      <span class="hero-pill"><i></i>WEDNESDAY · 12 / 2</span>
-      <h1 class="hero-title">12월의 첫 수요일도<br>제가 챙겨드릴게요</h1>
+      <span class="hero-pill"><i></i>THURSDAY · 12 / 3</span>
+      <h1 class="hero-title">12월의 첫 목요일도<br>제가 챙겨드릴게요</h1>
       <p class="hero-sub">오늘 챙길 것과 다가오는 일정을<br>한 장에 모아 두었어요.</p>
     </div>
 
@@ -519,14 +522,14 @@
     </div>
 
     <div class="hero-foot">
-      <div class="date">12월 2일 수요일<span>2026년 · 12월의 첫 수요일</span></div>
+      <div class="date">12월 3일 목요일<span>2026년 · 12월의 첫 목요일</span></div>
       <span class="chip">🐾 오늘도 가볍게</span>
     </div>
   </header>
 
   <button class="prog" id="prog" type="button" aria-label="오늘 마감 항목만 보기">
     <div class="prog-top">
-      <div class="prog-label" id="progLabel">오늘 챙길 것 <b>0</b> / 4</div>
+      <div class="prog-label" id="progLabel">오늘 챙길 것 <b>0</b> / 7</div>
       <div class="prog-pct" id="progPct">0%</div>
     </div>
     <div class="bar"><i id="progBar"></i></div>
@@ -539,7 +542,7 @@
 
   <footer>
     <div class="foot-mark">멍멍 비서실 · made by 멍멍 🐾</div>
-    <div class="foot-time" id="footTime">마지막 업데이트 2026.12.02 16:41 KST</div>
+    <div class="foot-time" id="footTime">마지막 업데이트 2026.12.03 06:45 KST</div>
     <button class="reset" id="reset" type="button">체크 초기화</button>
   </footer>
 </div>
@@ -548,7 +551,7 @@
 (function(){
   "use strict";
 
-  var BUILD = "2026.12.02 16:41";
+  var BUILD = "2026.12.03 06:45";
   var STORE_KEY = "pickle-office:checks:v1";
 
   var SECTIONS = [
@@ -560,36 +563,44 @@
 
   var ITEMS = [
     { id:"attendance", cat:"family", title:"아이들 등교·등원 챙기기",
-      meta:"오늘(12/2) · 첫째 체육 복장 · 마스크·손 씻기", due:"2026-12-02",
-      detail:"오늘은 평소대로 등교·등원이에요. 첫째는 체육이 있어 간편한 복장으로, 둘째는 내일(12/3) 9시 40분까지 3부 리허설 등원이에요. 요즘 독감이 도니 마스크와 손 씻기만 한 번 더 챙겨 주세요." },
-
-    { id:"englishcamp", cat:"family", title:"첫째 겨울방학 영어캠프 선착순 신청",
-      meta:"오늘(12/2) 10:00 · 앱 선착순 · 무료 · A반 1/4~7 · B반 1/11~14", due:"2026-12-02",
-      detail:"3~4학년 통합반 각 20명이라 10시에 열리는 순간이 승부예요. 학교 앱으로 회신하면 되고, 캠프 기간 내내 결석 없이 나갈 수 있어야 해요. A반·B반 중 어느 쪽으로 낼지는 엄마가 정해 주시면 10시에 바로 넣어 드릴게요. 9시 40분 알림이 걸려 있어요." },
-
-    { id:"lecture", cat:"family", title:"겨울 특강 2건 추첨 발표",
-      meta:"오늘(12/2) 17:00 발표 · 신청 완료분", due:"2026-12-02",
-      detail:"둘 다 전자추첨으로 신청을 마쳤어요. 발표 5분 뒤(17:05) 결과를 확인해 알려드리고, 당첨되면 12/5·12/7 수업 일정을 캘린더에 넣어 둘게요." },
+      meta:"오늘(12/3) · 둘째 09:40 리허설 등원 · 첫째 주제 글쓰기", due:"2026-12-03",
+      detail:"오늘은 둘째가 9시 40분까지 3부 리허설 등원이에요. 첫째는 주제 글쓰기 ‘기억에 남는 짝꿍’이 있고, 요즘 독감이 도니 마스크와 손 씻기만 한 번 더 챙겨 주세요." },
 
     { id:"usb", cat:"family", title:"둘째 발표회 영상 비용 입금",
       meta:"12/3(목)까지 · 원 계좌 입금", due:"2026-12-03", start:"2026-12-02",
-      detail:"학습발표회 영상(USB) 비용이에요. 목요일이 마감이라 오늘·내일 중에 넣어 두면 마음이 편해요. 발표회는 12/12(토) 3부, 16:15까지 도착이에요." },
-
-    { id:"parentedu", cat:"family", title:"학부모 특강 2종 신청",
-      meta:"12/3(목) 마감 · 아카데미는 18:00까지 · 예방교육 포함", due:"2026-12-03",
-      detail:"12월 학부모 아카데미(수업 12/4 10:00~12:00)와 하반기 디지털 성폭력 예방교육(교육 12/8 10:00~13:00) 두 건이에요. 둘 다 내일 마감이고 아카데미는 18시까지예요. 신청만 맡겨 주시면 제가 넣어 둘게요." },
+      detail:"학습발표회 영상(USB) 비용이에요. 오늘이 마감이라 오전 중에 넣어 두면 마음이 편해요. 발표회는 12/12(토) 3부, 16:15까지 도착이에요." },
 
     { id:"rehearsal", cat:"family", title:"둘째 발표회 3부 리허설 등원",
       meta:"12/3(목) 09:40 등원", due:"2026-12-03",
-      detail:"내일 9시 40분까지 등원이에요. 둘째 반이 나오는 3부 리허설이고, 같은 날 오후 2시에는 향수 클래스가 있어요." },
+      detail:"9시 40분까지 등원이에요. 같은 날 오후 2시에는 향수 클래스가 있으니, 리허설 마치고 점심 먹고 바로 움직이면 시간이 맞아요." },
 
     { id:"perfume", cat:"family", title:"향수 클래스",
-      meta:"12/3(목) 14:00~15:00 · 예약 완료", due:"2026-12-03",
-      detail:"예약해 둔 원데이 클래스예요. 리허설 등원 뒤 점심 먹고 바로 움직이면 시간이 맞아요." },
+      meta:"12/3(목) 14:00~15:00 · 둔산동 · 예약 완료", due:"2026-12-03",
+      detail:"예약해 둔 원데이 조향 클래스예요. 리허설 등원 뒤 점심 먹고 둔산동으로 움직이면 돼요. 오후엔 비가 그친다고 하니 이동은 편할 거예요." },
+
+    { id:"library", cat:"family", title:"별똥별과학도서관 책 빌리기",
+      meta:"12/3(목) · 죽동 · 화~토 10:00~17:00", due:"2026-12-03",
+      detail:"죽동에 있는 과학도서관이에요. 화~토 10시~17시 운영이라 오늘 안에 다녀오면 되고, 향수 클래스 전 오전이나 클래스 뒤에 들르면 동선이 맞아요." },
+
+    { id:"parentedu", cat:"family", title:"학부모 특강 2종 신청 마감",
+      meta:"오늘(12/3) · 아카데미는 18:00까지 · 예방교육 포함", due:"2026-12-03",
+      detail:"12월 학부모 아카데미(강좌 12/4 10:00~12:00)와 하반기 디지털 성폭력 예방교육(교육 12/8 10:00~13:00) 두 건이에요. 둘 다 오늘 마감이고 아카데미는 18시까지예요. 신청만 맡겨 주시면 제가 넣어 둘게요." },
+
+    { id:"wintercancel", cat:"family", title:"겨울 특강 취소 기한 (오늘 18:00)",
+      meta:"12/3(목) 18:00 · 둘째 선정 · 첫째 대기 12번", due:"2026-12-03",
+      detail:"둘째는 키즈뮤직앙상블에 선정돼 12/5·12/12 수업이 잡혀 있고, 첫째 공예는 대기 12번이에요. 오늘 18시까지 취소할 수 있고, 그냥 두면 그대로 유지돼요. 둘 다 그대로 가는 걸로 두면 따로 하실 일은 없어요." },
+
+    { id:"englishcamp", cat:"family", title:"첫째 겨울방학 영어캠프 회신",
+      meta:"12/5(토) 00:00 마감 · 선착순 · 최종 발표 12/9", due:"2026-12-04",
+      detail:"아직 회신이 안 들어갔어요. 참여 여부와 A반(1/4~7)·B반(1/11~14)만 정해 주시면 오늘 안에 넣어 둘게요. 캠프 기간 내내 결석 없이 나갈 수 있어야 해요." },
 
     { id:"dental", cat:"family", title:"치과 예약",
       meta:"12/4(금) 14:30~15:30 · 캘린더 등록됨", due:"2026-12-04",
-      detail:"금요일 오후 2시 30분 예약이에요. 전날 저녁에 한 번 더 알려드릴게요." },
+      detail:"내일 오후 2시 30분 예약이에요. 오늘 저녁에 한 번 더 알려드릴게요." },
+
+    { id:"kidsmusic", cat:"family", title:"둘째 키즈뮤직앙상블 1회차",
+      meta:"12/5(토) 10:00~11:30 · 학생교육문화원 3강좌실", due:"2026-12-05",
+      detail:"겨울 특강으로 선정된 리듬합주·핸드벨 수업이에요. 2회차는 12/12(토) 같은 시간이고, 그날은 16:15 발표회까지 있어서 오전 수업 → 저녁 발표회로 이어지는 하루예요." },
 
     { id:"musical", cat:"family", title:"가족 뮤지컬 관람",
       meta:"12/6(일) 11:00 · 3매 예매 완료 · 캘린더 미등록", due:"2026-12-06",
@@ -599,36 +610,48 @@
       meta:"~12/7(월) 실적 마감", due:"2026-12-07",
       detail:"독서록 실적 기간이 12/7까지예요. 도서관 대출 실적은 11/30에 마감됐고, 남은 건 독서록이에요." },
 
+    { id:"perf", cat:"family", title:"둘째 학습발표회",
+      meta:"12/12(토) 16:15 도착 · 3부 · 흰 폴라티·청바지·흰 타이즈", due:"2026-12-12",
+      detail:"평송청소년문화센터 대극장에서 17:00~18:30 공연이고, 3부라 16:15까지 도착해야 해요. 복장은 흰 폴라티·청바지·흰 타이즈예요. 유치원 앱은 12/5 00:00부터 12/7 09:00까지 서버 작업으로 접속이 막혀요." },
+
+    { id:"dreamkk", cat:"family", title:"꿈·끼 탐색주간 참가신청서",
+      meta:"12/14(월)까지 · 발표회 12/24 · 영상은 12/21까지", due:"2026-12-14",
+      detail:"첫째 학교 탐색주간 참가신청서예요. 12/24(목) 교실 발표와 영상 제출 중 하나를 고르면 되고, 영상으로 낼 거면 12/21(월)까지 올려야 해요. 신청서를 맡겨 주시면 제가 채워 둘게요." },
+
+    { id:"diet", cat:"family", title:"어린이 식생활 기초행태조사",
+      meta:"~12월 말 · 온라인 15분 · 완료하면 기프티콘", due:null,
+      detail:"첫째 학교에서 온 초1~3 학부모 대상 조사예요. 온라인으로 15분이면 되고 12월 말까지예요. 완료하면 커피 기프티콘을 준대요(선착순). 시간 되실 때 링크 열어 두시면 문항을 봐 드릴게요." },
+
     { id:"festival", cat:"family", title:"주말 가족 나들이 후보",
-      meta:"12/4~6 · 유성온천 크리스마스축제 · 유림공원", due:null,
-      detail:"금~일 유림공원 동편광장에서 크리스마스마켓·체험부스가 열려요(11:00~21:00). 12/4 18:00 개막공연과 드론 라이트쇼도 있어요. 토·일 비 예보가 있어서 실내 위주로 볼지 정하면 좋아요." },
+      meta:"12/4~6 · 유성온천 크리스마스 축제 · 유림공원", due:null,
+      detail:"금~일 유림공원에서 크리스마스 마켓·체험부스가 열려요. 12/4 18:00 개막공연과 드론 라이트쇼도 있어요. 토·일은 비 소식(최고 17℃)이라 실내 위주로 볼지 정하면 좋고, 12/5는 둘째 수업, 12/6은 뮤지컬이 있어요." },
 
     { id:"vacation2", cat:"family", title:"둘째 겨울방학 (12/21~1/1)",
-      meta:"12/21(월)~1/1(금) · 방학식 12/18 · 개학 1/5 · 방학 돌봄 12/23~31",
+      meta:"12/21(월)~1/1(금) · 방학식 12/18 · 개학 1/4 · 방학 돌봄 12/23~31",
       span:["2026-12-21","2027-01-01"],
-      detail:"유치원 방학식이 12/18이고 12/21부터 1/1까지 쉬어요. 12/21~25는 미운영이라 집에서 보내고, 12/23~31은 방학 돌봄이 열려요. 개학은 1/5이에요." },
+      detail:"유치원 방학식이 12/18이고 12/21부터 1/1까지 쉬어요. 12/21~25는 미운영이고, 12/23~31 방학 돌봄은 인원이 차서 맞벌이 우선이라 휴직 중인 우리 집은 가정보육 쪽으로 안내받았어요. 개학은 1/4이에요." },
 
     { id:"vacation1", cat:"family", title:"첫째 겨울방학 (12/29~1/22)",
       meta:"12/29(화)~1/22(금) · 방학식 12/28 · 개학 1/25",
       span:["2026-12-29","2027-01-22"],
-      detail:"방학식은 12/28, 개학은 1/25예요. 둘째 방학(12/29~1/1)과 나흘이 겹쳐서 그동안은 두 아이가 모두 집에 있어요." },
+      detail:"방학식은 12/28, 개학은 1/25예요. 둘째 방학(12/21~1/1)과 나흘이 겹쳐서 그동안은 두 아이가 모두 집에 있어요." },
 
     { id:"springbreak1", cat:"family", title:"첫째 봄방학 (2/8~2/26)",
       meta:"2/8(월)~2/26(금) · 종업식 2/5 · 3월 새 학기 개학",
       span:["2027-02-08","2027-02-26"],
       detail:"학년말 방학이에요. 2/5 종업식 뒤 2/8부터 2/26까지 쉬고, 3월에 새 학기로 올라가요. 3월 개학일이 확정되면 다시 알려 드릴게요." },
 
-    { id:"dawn", cat:"diy", title:"새벽배송 도착 확인",
-      meta:"오늘(12/2) 07:00까지 · 이번 주 식단 재료", due:"2026-12-02",
-      detail:"어젯밤 결제한 신선식품이 수요일 아침 7시까지 와요. 이번 주 식단 1주차 재료라 받자마자 냉장고에 넣어 두면 좋아요." },
-
-    { id:"materials", cat:"diy", title:"DIY 재료 출고·답변 추적",
-      meta:"11/27 주문 12건 · 오늘 15:00 재확인", due:"2026-12-02",
-      detail:"11/27에 넣은 주문 12건의 출고 답변을 계속 보고 있어요. 오늘 오후 3시에 다시 확인해서, 아직 답이 없으면 다른 곳에서 다시 주문할지 정하면 돼요." },
+    { id:"materials", cat:"diy", title:"DIY 재료 택배 배송 중",
+      meta:"캔들바다 12건 · 어젯밤 간선상차 · 배송지 이동 중", due:null,
+      detail:"11/27에 넣은 재료 12건이 어젯밤 9시 33분 곤지암 허브에서 간선상차돼 배송지로 이동 중이에요. 30분마다 상태를 보고, 도착하면 바로 알려드릴게요." },
 
     { id:"review", cat:"diy", title:"쇼핑 리뷰 작성",
-      meta:"12/8(화) 마감 14건 · D-6", due:"2026-12-08",
+      meta:"12/8(화) 마감 14건 · D-5", due:"2026-12-08",
       detail:"12/8에 만료되는 14건이에요(피자·샌드위치·과일·반찬류). 적립 포인트가 붙는 리뷰라 지금 쓰면 좋아요. 원하시면 한달사용리뷰 형식으로 초안을 써 둘게요." },
+
+    { id:"naverclick", cat:"diy", title:"네이버페이 클릭 적립 동의",
+      meta:"웹 알림 동의 필요 · 적립 멈춘 상태", due:null,
+      detail:"클릭 적립을 돌리려는데 ‘알림 설정하기’ 동의 창이 떠서 적립이 0원이에요. 브라우저 알림을 허용해 주시면 다시 돌릴 수 있어요. 지금 잔액은 포인트 5,121원 · 머니 3,539원이에요." },
 
     { id:"desk", cat:"diy", title:"작업용 접이식 책상 선택",
       meta:"1200×600 · 후보 비교 중", due:null,
@@ -639,8 +662,8 @@
       detail:"밴드·집게·스크런치까지 4종 인쇄 파일이 준비돼 있어요. 인쇄소 단가만 확인되면 주문 단계로 넘어가요." },
 
     { id:"vote", cat:"fan", title:"최애 본선 투표 출석",
-      meta:"매일 점심 · 마감 12/15 · D-13", due:"2026-12-15",
-      detail:"마감까지 13일! 점심시간에 두 앱 출석체크 + 무료 광고 시청 한 바퀴가 요즘 루틴이에요. 오늘도 가볍게 돌고 오세요." },
+      meta:"매일 점심 · 마감 12/15 · D-12", due:"2026-12-15",
+      detail:"마감까지 12일! 점심시간에 두 앱 출석체크 + 무료 광고 시청 한 바퀴가 요즘 루틴이에요. 오늘도 가볍게 돌고 오세요." },
 
     { id:"monitor", cat:"fan", title:"커뮤니티 모니터링 정상",
       meta:"2시간 주기 자동 점검", due:null,
@@ -655,8 +678,8 @@
       detail:"선예매 오픈 시각을 아직 못 봤어요. 확인되는 대로 오픈 10분 전 알림을 걸어 둘게요." },
 
     { id:"installment", cat:"life", title:"해외 결제 분할납부 전환 신청",
-      meta:"12/2~3경 전표 매입 후 · 결제일 1영업일 전 23:30까지", due:"2026-12-03",
-      detail:"카드사 답변대로 전표가 아직 매입 전이라 지금은 전환할 수 없어요. 12/2~3경 매입되면 카드사 앱 > 분할납부에서 신청하면 되고, 마감은 결제일 하루 전 23:30이에요. 매입이 잡히는지 제가 확인해서 알려드릴게요." },
+      meta:"전표 매입 확인 중 · 결제일 하루 전 23:30까지", due:null,
+      detail:"카드사 안내대로 전표가 매입돼야 분할납부로 바꿀 수 있어요. 아직 매입 전이라, 매입이 잡히는지 제가 확인해서 알려드릴게요. 마감은 결제일 하루 전 23:30이에요." },
 
     { id:"leave", cat:"life", title:"휴직 중 · 확인서·급여 점검",
       meta:"12/7(월) 확인서 점검 · 1/1 급여 신청", due:"2026-12-07",
@@ -687,27 +710,35 @@
 
     { g:"auto", icon:"💰", title:"네이버 포인트 적립 · 구매확정 체크", when:"매일 09:00",
       st:["run","🟢 가동중"],
-      desc:"클릭 적립을 챙기고, 배송이 끝난 주문은 구매확정까지 처리해요." },
-
-    { g:"auto", icon:"🗳️", title:"최애 본선 투표 알림", when:"매일 12:30 · 마감 D-13",
-      st:["run","🟢 가동중"],
-      desc:"점심시간마다 출석체크와 무료 광고 리마인드를 보내 드려요." },
+      desc:"배송이 끝난 주문은 구매확정까지 처리해요. 클릭 적립은 알림 동의 창이 떠서 잠시 멈춰 있어요." },
 
     { g:"auto", icon:"🎲", title:"토스 뽑기 매일 알림", when:"매일 10:00",
       st:["run","🟢 가동중"],
       desc:"매일 한 번 돌리는 뽑기를 놓치지 않게 알려드려요." },
 
-    { g:"auto", icon:"📦", title:"DIY 재료 출고·답변 추적", when:"1:1 문의 접수 · 매일 15:00",
-      st:["wait","🟡 답변 대기"],
-      desc:"11/27 주문 12건의 출고 답변을 기다리고 있어요. 매일 오후 3시에 다시 확인하고, 송장이 잡히면 바로 알려드려요." },
+    { g:"auto", icon:"🗳️", title:"최애 본선 투표 알림", when:"매일 12:30 · 마감 D-12",
+      st:["run","🟢 가동중"],
+      desc:"점심시간마다 출석체크와 무료 광고 리마인드를 보내 드려요." },
 
-    { g:"plan", icon:"🔔", title:"영어캠프·학부모 특강 마감 알림", when:"12/2(수) 09:40",
-      st:["plan","📅 예약됨"],
-      desc:"10시 선착순 회신 20분 전과 12/3 마감 두 건을 함께 알려드려요. 신청은 말씀 주시면 바로 넣어 둘게요." },
+    { g:"auto", icon:"📦", title:"DIY 재료 배송 추적", when:"30분 간격 · 매일 15:00 확인",
+      st:["run","🟢 가동중"],
+      desc:"재료 12건이 배송 중이에요. 송장 상태가 바뀔 때만 알려드리고, 판매자 답변도 오후 3시에 함께 봐요." },
 
-    { g:"plan", icon:"🎨", title:"겨울 특강 추첨 발표 2건 확인", when:"12/2(수) 17:05",
-      st:["plan","📅 예약됨"],
-      desc:"발표 5분 뒤 결과를 확인해 알려드리고, 당첨되면 12/5·12/7 수업 일정까지 캘린더에 넣어 둘게요." },
+    { g:"auto", icon:"✂️", title:"평생학습원 봄학기 접수 감시", when:"매주 월 10:00",
+      st:["run","🟢 가동중"],
+      desc:"관심 분야(헤어·재봉·꽃꽂이·공예) 모집 공고가 뜨면 바로 알려드려요." },
+
+    { g:"work", icon:"📚", title:"초등 학습·과학 앱 묶음", when:"진행중 · 다음: 이음 다음 화면, 수학 단원",
+      st:["work","✍️ 진행중"],
+      desc:"공부 강의실, 역학·전기 인포그래픽, 전자보드 0·1 이야기, 이음 프로토타입, 주기율표 2종까지 공개했어요." },
+
+    { g:"work", icon:"🌿", title:"생활 웹앱 실험 7종", when:"진행중 · 다음: 실험 목록 페이지, 향 조합 저장",
+      st:["work","✍️ 진행중"],
+      desc:"향 조합 시뮬레이터, 소화 여정, 주차 게임, 손글씨 폰트, 실거래 인포그래픽, 역량 맵, 예약·발권까지 만들었어요." },
+
+    { g:"work", icon:"📋", title:"업무·규제 위키", when:"진행중 · 다음: 문서 자동화 다음 단계",
+      st:["work","✍️ 진행중"],
+      desc:"IVDR 여정 위키, 허가지침 위키, EU 포장 규정 지도, 2026 규제 일정, 개발 도구 페이지를 정리했어요." },
 
     { g:"plan", icon:"👶", title:"휴직 확인서 · 급여 추적", when:"12/7(월) · 1/1(금)",
       st:["plan","📅 예약됨"],
@@ -854,7 +885,7 @@
       +   '🍽️ 집밥 식단 <i>4주 · 28일</i>'
       + '</button>'
       + '<button class="tab tab-ai' + (current === "ai" ? ' on' : '') + '" type="button" data-tab="ai">'
-      +   '🤖 AI 작업 현황판 <i>' + aiCount("run") + ' 가동 · ' + aiCount("wait") + ' 대기 · ' + aiCount("plan") + ' 예약</i>'
+      +   '🤖 AI 작업 현황판 <i>' + aiCount("run") + ' 가동 · ' + aiCount("work") + ' 진행 · ' + aiCount("plan") + ' 예약</i>'
       + '</button>';
   }
 
@@ -906,17 +937,21 @@
 
   function aiSectionHTML(){
     var auto = AI_TASKS.filter(function(t){ return t.g === "auto"; });
+    var work = AI_TASKS.filter(function(t){ return t.g === "work"; });
     var plan = AI_TASKS.filter(function(t){ return t.g === "plan"; });
     return ''
       + '<section class="ai-board">'
       +   '<p class="ai-lead">멍멍이가 뒤에서 돌리는 일들이에요. 달라지는 게 있으면 먼저 알려드려요.</p>'
       +   '<div class="ai-sum">'
       +     '<div class="ai-sum-i"><b>' + aiCount("run") + '</b><span>🟢 가동중</span></div>'
-      +     '<div class="ai-sum-i wait"><b>' + aiCount("wait") + '</b><span>🟡 답변 대기</span></div>'
+      +     '<div class="ai-sum-i wait"><b>' + aiCount("wait") + '</b><span>🟡 대기</span></div>'
+      +     '<div class="ai-sum-i work"><b>' + aiCount("work") + '</b><span>✍️ 진행중</span></div>'
       +     '<div class="ai-sum-i plan"><b>' + aiCount("plan") + '</b><span>📅 예약됨</span></div>'
       +   '</div>'
       +   '<h2 class="sec-head">🤖 실시간·정기 자동 작업<span class="cnt">' + auto.length + '</span><span class="line"></span></h2>'
       +   auto.map(aiCardHTML).join("")
+      +   '<h2 class="sec-head">✍️ 진행 중 프로젝트<span class="cnt">' + work.length + '</span><span class="line"></span></h2>'
+      +   work.map(aiCardHTML).join("")
       +   '<h2 class="sec-head">📌 예약·대기 작업<span class="cnt">' + plan.length + '</span><span class="line"></span></h2>'
       +   plan.map(aiCardHTML).join("")
       +   '<p class="ai-note">이 화면은 ' + BUILD + ' 기준이에요. 상태가 바뀌면 알림으로 알려드려요.</p>'
