@@ -252,6 +252,41 @@
   .ai-desc{margin:3px 0 0;font-size:11.5px;font-weight:600;color:#7A6E60;line-height:1.5}
   .ai-note{margin:12px 2px 0;text-align:center;font-size:10.5px;font-weight:700;color:#B7AC9D;line-height:1.5}
 
+  /* ---------- claude · gpt project progress ---------- */
+  .pj-lead{margin:6px 4px 10px;font-size:12px;font-weight:700;color:var(--ink2);line-height:1.55}
+  .pj-lead b{color:#245E4B;font-weight:800}
+  .pj-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .pj-sum-i{background:#FFFFFF;border:1px solid #F1E8D8;border-radius:16px;padding:9px 6px 8px;text-align:center;box-shadow:0 12px 24px -24px rgba(110,85,45,.85)}
+  .pj-sum-i b{display:block;font-size:17px;line-height:1.1;color:#238A6A;font-variant-numeric:tabular-nums}
+  .pj-sum-i span{display:block;margin-top:3px;font-size:9.5px;font-weight:800;color:var(--ink3)}
+  .pj-sum-i.work b{color:#BD8E1C}
+  .pj-sum-i.plan b{color:#2B83B3}
+  .pj-list{margin-top:11px}
+  .pj-card{background:#FFFFFF;border:1px solid #F2EADC;border-radius:18px;padding:11px 13px;margin-bottom:8px;box-shadow:0 12px 24px -26px rgba(110,85,45,.85)}
+  .pj-top{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+  .pj-ico{font-size:15px;line-height:1}
+  .pj-name{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.35px;line-height:1.35;color:var(--ink)}
+  .pj-tool{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:-.1px;padding:2.5px 7px;border-radius:999px;white-space:nowrap;background:#EEE8FF;color:#5A46A6}
+  .pj-tool.tc{background:#FBEAE0;color:#9C4E2B}
+  .pj-tool.tg{background:#E2F4EE;color:#1E7B66}
+  .pj-badge{margin-left:auto;flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:-.1px;padding:2.5px 7px;border-radius:999px;white-space:nowrap;background:#E6F7F0;color:#238A6A}
+  .pj-badge.work{background:#FFF3D8;color:#A97A12}
+  .pj-badge.plan{background:#E9F3FC;color:#2B73A8}
+  .pj-badge.hold{background:#F0EDF8;color:#6A5AA0}
+  .pj-step{margin:6px 0 0;font-size:11.8px;font-weight:600;color:#6C6155;line-height:1.55}
+  .pj-prog{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .pj-steps{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .pj-steps i{display:block;height:6px;border-radius:99px;background:#EFE7D9}
+  .pj-card.pj-live .pj-steps i.on{background:#8FD8BC}
+  .pj-card.pj-work .pj-steps i.on{background:#FFC97A}
+  .pj-card.pj-plan .pj-steps i.on{background:#A9CFF2}
+  .pj-card.pj-hold .pj-steps i.on{background:#C9BEEB}
+  .pj-stage{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#A99C8C;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pj-when{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:10px;font-weight:800;color:#A99C8C;font-variant-numeric:tabular-nums}
+  .pj-src{font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px;background:#F5EFE3;color:#8A7C68}
+  .pj-src.gh{background:#EEF3FA;color:#5B7BA5}
+  .pj-src.both{background:#EDF7F1;color:#3D8D73}
+
   /* ---------- meal plan ---------- */
   .meal-lead{margin:16px 4px 0;font-size:12px;font-weight:700;color:var(--ink2);line-height:1.55}
   .weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:11px 2px 0}
@@ -361,7 +396,7 @@
 
   <footer>
     <div class="foot-mark">멍멍 비서실 스튜디오 · made by 멍멍 🐾</div>
-    <div class="foot-time" id="footTime">마지막 업데이트 2026.12.18 06:45 KST</div>
+    <div class="foot-time" id="footTime">마지막 업데이트 2026.12.18 18:04 KST</div>
     <button class="reset" id="reset" type="button">체크 초기화</button>
   </footer>
 </div>
@@ -370,7 +405,7 @@
 (function(){
   "use strict";
 
-  var BUILD = "2026.12.18 06:45";
+  var BUILD = "2026.12.18 18:04";
   var STORE_KEY = "pickle-office:checks:v1";
 
   var SECTIONS = [
@@ -544,9 +579,9 @@
       meta:"12/15(UTC) 만료 · 새 키 발급 후 교체 필요", due:null,
       detail:"쓰던 키가 12/15(UTC)에 만료됐어요. 이 키를 쓰는 요청은 이제 거절되니, 어디에 쓰는지 알려 주시면 새 키로 바꿔 드릴게요." },
 
-    { id:"vercel_fix", cat:"life", title:"chaenggyeo-trip Vercel 배포 오류",
-      meta:"PR #174·#172 배포 실패 · Root Directory 설정 확인", due:null,
-      detail:"Vercel 프로젝트 설정의 Root Directory 'trip-planner'가 없어 운영·프리뷰 빌드가 실패하고 있어요." },
+    { id:"vercel_fix", cat:"life", title:"챙겨줘 트립 Vercel 배포 상태 확인",
+      meta:"운영(main) 배포 정상 · 운영 주소 응답 200 · #173 이후 해소, 예전 PR 브랜치(#174·#172)만 미리보기 실패", due:null,
+      detail:"Root Directory 'trip-planner'가 main에 들어오면서(#173) 운영 배포는 정상이에요. 예전 브랜치에서 열린 PR #174·#172는 아직 이 폴더가 없어 Vercel 미리보기만 실패하니, 새 PR을 올리거나 닫으면 정리돼요." },
 
     { id:"nail", cat:"life", title:"서구평생학습관 셀프 네일아트 추가접수",
       meta:"12/22(화) 09:00 · 유성구민도 미달 시 신청 가능", due:"2026-12-22",
@@ -652,6 +687,47 @@
       desc:"인사팀의 고용24 확인서 등록 여부를 이어서 살피고, 1월 1일 첫 급여 신청을 챙겨 드려요." }
   ];
 
+  /* Claude · GPT 프로젝트 진행 현황 — 노션 'AI 작업 로그 (GPT·Claude)' + GitHub 최근 프로젝트 작업 (2026.12.18 18:04 기준)
+     stage: 1 기획 · 2 제작 · 3 검증 · 4 공개·운영 / status: 진행중 · 배포·운영중 · 기획·대기 · 보류 */
+  var PJ_STEPS = ["기획","제작","검증","공개·운영"];
+  var AI_PROJECTS = [
+    { icon:"🍳", name:"전자혀 요리 앱", tool:"Claude Code", tcls:"", status:"배포·운영중", stage:4,
+      step:"'스크롤 요리 모드' 타이머 시계 머지(#175) · '우리 집 입맛 기억' PR #176 테스트 통과, 병합 대기",
+      when:"2026.12.18 12:46", src:"GitHub" },
+
+    { icon:"✈️", name:"챙겨줘 트립", tool:"GPT", tcls:"tg", status:"배포·운영중", stage:4,
+      step:"v32 국내 1박 2일 벼락치기 코스 머지(#173) · Vercel 배포 정상 확인",
+      when:"2026.12.17 11:10", src:"GitHub" },
+
+    { icon:"🎞️", name:"피드세이버", tool:"GPT", tcls:"tg", status:"진행중", stage:3,
+      step:"비로그인 릴스 영상 응답 처리·단계별 진단 개선 PR #174 리뷰 대기 · 실기기 확인 필요",
+      when:"2026.12.16 00:58", src:"GitHub" },
+
+    { icon:"📚", name:"업무·규제 위키 (IVDR)", tool:"Claude", tcls:"tc", status:"배포·운영중", stage:4,
+      step:"EU MDR 문서 세트 추가(#102) · 다음: IVDR 문서 자동화 다음 단계 정하기",
+      when:"2026.12.14 22:02", src:"노션+GitHub" },
+
+    { icon:"✍️", name:"손글씨 폰트 공방", tool:"Claude Code", tcls:"", status:"진행중", stage:3,
+      step:"'살아있는 손글씨'·사진으로 넣기 PR #166, 스캔 글자 보존 수정 #170 검토 대기",
+      when:"2026.12.14 17:31", src:"GitHub" },
+
+    { icon:"⚛️", name:"원자에서 문명까지", tool:"Claude Code", tcls:"", status:"배포·운영중", stage:4,
+      step:"본편 배포 중 · 광부 NPC 자동 채굴 PR #168 검토용 열림",
+      when:"2026.12.13 21:46", src:"GitHub" },
+
+    { icon:"🏭", name:"금형 가상 견적", tool:"Claude Code", tcls:"", status:"배포·운영중", stage:4,
+      step:"초보자용 GUI·금형 단면도·단가 갱신 머지(#165) · GitHub Pages 운영 중",
+      when:"2026.12.10 20:48", src:"GitHub" },
+
+    { icon:"🎒", name:"초등 학습·과학 앱 묶음", tool:"Claude", tcls:"tc", status:"진행중", stage:4,
+      step:"학습 페이지 7종 공개 · 다음: 이음 다음 화면, 수학 단원(분수·도형) 추가",
+      when:"2026.12.02", src:"노션" },
+
+    { icon:"🧪", name:"ai 저장소 생활 웹앱 실험 7종", tool:"Claude", tcls:"tc", status:"진행중", stage:3,
+      step:"향·소화·주차·손글씨·농지·역량맵·예약 실험 공개 · 다음: 실험 목록 페이지, 조향 배합 저장 기능",
+      when:"2026.12.02", src:"노션" }
+  ];
+
   /* 4주 집밥 식단 — 노션 '한 달 집밥 식단'에서 식탁용으로 옮긴 요약 (아이는 첫째·둘째로만) */
   var MEAL_START = new Date(2026, 10, 30);   /* 1주차 월요일 */
   var WEEKDAY = ["일","월","화","수","목","금","토"];
@@ -749,8 +825,8 @@
       pos:[27,22], poly:[[300,120],[430,178],[425,252],[360,320],[190,238],[196,170]] },
 
     { key:"ai", icon:"🤖", name:"AI·사업팀", tint:"#E3F6EE", line:"#8FD8BC", ink:"#245E4B",
-      desc:"휴직 중 구상하는 AI 사업과 자동화 프로젝트를 정리해요.",
-      tags:["AI 사업","프로젝트"],
+      desc:"휴직 중 구상하는 AI 사업과 자동화 프로젝트, 클로드·지피티로 만드는 프로젝트 진행도를 모아요.",
+      tags:["AI 사업","Claude·GPT 진행도"],
       pos:[71.5,20.5], poly:[[785,118],[925,175],[910,260],[820,300],[645,215],[650,155]] },
 
     { key:"money", icon:"💰", name:"재무·정산팀", tint:"#E5F1FF", line:"#9CC4F2", ink:"#234E80",
@@ -991,6 +1067,56 @@
       + '</section>';
   }
 
+  function pjStatusClass(s){
+    if (s === "배포·운영중") return "live";
+    if (s === "진행중") return "work";
+    if (s === "보류") return "hold";
+    return "plan";
+  }
+
+  function projectCardHTML(p){
+    var sc = pjStatusClass(p.status);
+    var bars = "";
+    for (var i = 0; i < PJ_STEPS.length; i++){
+      bars += '<i' + (i < p.stage ? ' class="on"' : '') + '></i>';
+    }
+    var srcCls = (p.src === "GitHub") ? "gh" : (p.src === "노션+GitHub" ? "both" : "");
+    var stageIdx = Math.max(1, Math.min(PJ_STEPS.length, p.stage));
+    return ''
+      + '<article class="pj-card pj-' + sc + '">'
+      +   '<div class="pj-top">'
+      +     '<span class="pj-ico" aria-hidden="true">' + p.icon + '</span>'
+      +     '<h3 class="pj-name">' + p.name + '</h3>'
+      +     '<span class="pj-tool ' + p.tcls + '">' + p.tool + '</span>'
+      +     '<span class="pj-badge ' + sc + '">' + p.status + '</span>'
+      +   '</div>'
+      +   '<p class="pj-step">' + p.step + '</p>'
+      +   '<div class="pj-prog">'
+      +     '<span class="pj-steps" aria-hidden="true">' + bars + '</span>'
+      +     '<span class="pj-stage">' + p.stage + '/' + PJ_STEPS.length + ' · ' + PJ_STEPS[stageIdx - 1] + '</span>'
+      +   '</div>'
+      +   '<div class="pj-when"><span class="pj-src ' + srcCls + '">' + p.src + '</span>최근 업데이트 ' + p.when + '</div>'
+      + '</article>';
+  }
+
+  function projectSectionHTML(){
+    var live = AI_PROJECTS.filter(function(p){ return pjStatusClass(p.status) === "live"; }).length;
+    var work = AI_PROJECTS.filter(function(p){ return pjStatusClass(p.status) === "work"; }).length;
+    var rest = AI_PROJECTS.filter(function(p){ var c = pjStatusClass(p.status); return c === "plan" || c === "hold"; }).length;
+    return ''
+      + '<section class="pj-board">'
+      +   '<h2 class="sec-head">🧠 Claude · GPT 프로젝트 진행 현황<span class="cnt">' + AI_PROJECTS.length + '</span><span class="line"></span></h2>'
+      +   '<p class="pj-lead">노션 <b>AI 작업 로그 (GPT·Claude)</b>와 GitHub 최근 작업을 모아 둔 프로젝트 진행도예요. 노션에 적으면 매일 아침 자동 반영돼요.</p>'
+      +   '<div class="pj-sum">'
+      +     '<div class="pj-sum-i live"><b>' + live + '</b><span>배포·운영중</span></div>'
+      +     '<div class="pj-sum-i work"><b>' + work + '</b><span>진행중</span></div>'
+      +     '<div class="pj-sum-i plan"><b>' + rest + '</b><span>기획·대기</span></div>'
+      +   '</div>'
+      +   '<div class="pj-list">' + AI_PROJECTS.map(projectCardHTML).join("") + '</div>'
+      +   '<p class="ai-note">노션에 적으면 매일 아침 자동 반영 · GitHub 최근 작업도 함께 · ' + BUILD + ' 기준</p>'
+      + '</section>';
+  }
+
   function mealHTML(){
     if (mealWeek === null) mealWeek = weekAt(NOW);
     var w = WEEKS[mealWeek];
@@ -1079,6 +1205,7 @@
     } else {
       html += sectionHTML(d.icon, d.name, deptItems(d.key));
     }
+    if (d.key === "ai") html += projectSectionHTML();
     return html;
   }
 
