@@ -1,5 +1,5 @@
 /* 외식 골목 · 요리 레시피 — 오프라인 앱 셸 캐시 서비스워커 (GitHub Pages: /recipe-alley/) */
-const CACHE_NAME = 'recipe-alley-v2';
+const CACHE_NAME = 'recipe-alley-v3';
 
 /* 배포 폴더에 실제로 존재하는 파일만 정확히 나열합니다. */
 const APP_SHELL = [
