@@ -1,5 +1,5 @@
 /* 외식 골목 · 요리 레시피 — 오프라인 앱 셸 캐시 서비스워커 (GitHub Pages: /recipe-alley/) */
-/* v3-1: 타이머 아날로그 시계 + 자취요리신 레시피 6종(187→193) 반영 */
+/* v3-2: 타이머 아날로그 시계 + 자취요리신 레시피 6종(187→193), 설치는 HTTP 캐시 건너뛰고 새로 받기 */
 const CACHE_NAME = 'recipe-alley-v3';
 
 /* 배포 폴더에 실제로 존재하는 파일만 정확히 나열합니다. */
@@ -40,7 +40,10 @@ const APP_SHELL = [
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(APP_SHELL); })
+      .then(function (cache) {
+        /* HTTP 캐시가 남은 파일로 덮이지 않도록 새 버전 설치는 네트워크에서 다시 받아요 */
+        return cache.addAll(APP_SHELL.map(function (u) { return new Request(u, { cache: 'reload' }); }));
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });
