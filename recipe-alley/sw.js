@@ -1,6 +1,6 @@
 /* 외식 골목 · 요리 레시피 — 오프라인 앱 셸 캐시 서비스워커 (GitHub Pages: /recipe-alley/) */
-/* v3-2: 타이머 아날로그 시계 + 자취요리신 레시피 6종(187→193), 설치는 HTTP 캐시 건너뛰고 새로 받기 */
-const CACHE_NAME = 'recipe-alley-v3';
+/* v4: 재료 SVG 아이콘 + 볶음밥 8종·주먹밥 6종 추가(193→207), 설치는 HTTP 캐시 건너뛰고 새로 받기 */
+const CACHE_NAME = 'recipe-alley-v4';
 
 /* 배포 폴더에 실제로 존재하는 파일만 정확히 나열합니다. */
 const APP_SHELL = [
