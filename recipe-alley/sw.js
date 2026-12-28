@@ -1,6 +1,6 @@
 /* 외식 골목 · 요리 레시피 — 오프라인 앱 셸 캐시 서비스워커 (GitHub Pages: /recipe-alley/) */
-/* v5: 예상 맛 카드·재료별 손질·단계 카드(불 세기/완료 신호/팁)·아날로그 시계·더 맛있게 업그레이드·의견·후기 추가, 설치는 HTTP 캐시 건너뛰고 새로 받기 */
-const CACHE_NAME = 'recipe-alley-v5';
+/* v6: 🍚 유튜브 한그릇 12선 가게 추가(14곳·219종, 썸네일 12장), vRenderCard 펼침 버그 수정 */
+const CACHE_NAME = 'recipe-alley-v6';
 
 /* 배포 폴더에 실제로 존재하는 파일만 정확히 나열합니다. */
 const APP_SHELL = [
@@ -25,6 +25,18 @@ const APP_SHELL = [
   './thumb-juice.jpg',
   './thumb-noodle.jpg',
   './thumb-nurungji.jpg',
+  './thumb-ob-beef-muguk.jpg',
+  './thumb-ob-chadol-sprout.jpg',
+  './thumb-ob-curry-udon.jpg',
+  './thumb-ob-daepae.jpg',
+  './thumb-ob-kimchi-fried.jpg',
+  './thumb-ob-magic-egg.jpg',
+  './thumb-ob-myeongran-avo.jpg',
+  './thumb-ob-soy-egg.jpg',
+  './thumb-ob-spam-mayo.jpg',
+  './thumb-ob-sundubu-ramen.jpg',
+  './thumb-ob-tomato-egg.jpg',
+  './thumb-ob-tuna-bibim.jpg',
   './thumb-pasta.jpg',
   './thumb-patjuk.jpg',
   './thumb-pumpkin.jpg',
